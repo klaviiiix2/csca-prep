@@ -1,5 +1,5 @@
 // Offline cache for the phone version (only used when the app is served over https, not from file://).
-const CACHE = 'csca-prep-v2';
+const CACHE = 'csca-prep-v3';
 const FILES = ['./', './index.html', './math.js', './topics.js', './manifest.webmanifest',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
