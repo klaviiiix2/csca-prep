@@ -39,6 +39,7 @@
     ok('constants table', document.querySelectorAll('.crow').length === CONSTANTS.length);
 
     go('topics'); ok('one video per topic', document.querySelectorAll('.vid').length === Object.values(TOPICS).reduce((n, t) => n + t.items.length, 0));
+    go('more'); ok('more page rows', document.querySelectorAll('.lrow').length === 5);
     go('past'); ok('past sittings listed', document.querySelectorAll('.sits li').length === PAST[SUBJ].sittings.length);
 
     S.level = 3; const empty = Object.keys(UNITS).find(u => !Q.some(x => x.u === u && qLevel(x) === 3));
