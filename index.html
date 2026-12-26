@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f4f1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Atkinson+Hyperlegible+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>CSCA Prep</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232e5d2c'/%3E%3Cpath d='M71 30.5A28 28 0 1 0 71 69.5' fill='none' stroke='%23f3f7ef' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='10.5' fill='%23d9b779'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CSCA Prep">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<style>
+/* Exam booklet: warm paper, ink type, hairline rules. One accent, pistachio, for what you act on. Clay only for the clock. */
+:root{
+  --paper:#f4f1e8; --sheet:#fbfaf6; --sheet-2:#efebe0;
+  --ink:#1c1e1a; --ink-2:#41443d; --muted:#6c6f66;
+  --line:rgba(28,30,26,.11); --line-2:rgba(28,30,26,.22);
+  --pista:#2e5d2c; --pista-hi:#264d24; --pista-ink:#f3f7ef; --pista-soft:#e4ecdc; --pista-text:#2e5d2c;
+  --clay:#a24e2a; --clay-soft:#f5e4da; --sand:#8a6a2f; --sand-soft:#f1e7cf;
+  --cool:#2e5d2c; --gold:var(--pista);
+  --green:#2c7444; --green-l:#e3efe4; --red:#ad3a2b; --red-l:#f6e2dd;
+  --sans:"Host Grotesk",ui-sans-serif,system-ui,"Segoe UI",sans-serif;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --mono:"Atkinson Hyperlegible Mono",ui-monospace,Consolas,monospace;
+  --math:"Cambria Math",Cambria,Georgia,serif;
+  --r-ctl:8px; --r-card:14px; --r-panel:16px; --ease:cubic-bezier(.23,1,.32,1);
+  --shadow:0 1px 0 rgba(28,30,26,.04),0 1px 2px rgba(28,30,26,.05);
+}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;color-scheme:light;scrollbar-color:var(--line-2) var(--paper)}
+html,body{margin:0;min-height:100%;overflow-x:clip}
+body{font:16px/1.55 var(--sans);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+::selection{background:var(--pista-soft)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+a{color:inherit}
+h1,h2,h3{margin:0 0 .4em;font-weight:500;text-wrap:balance}
+h1{font:400 2.4rem/1.08 var(--serif);letter-spacing:-.015em}
+h2{font-size:1.15rem;line-height:1.25;letter-spacing:-.01em}
+h3{font-size:1rem;line-height:1.3}
+p{margin:0 0 .7em;text-wrap:pretty}
+.muted{color:var(--muted)} .small{font-size:.875rem} .center{text-align:center}
+.num,.mono{font-family:var(--mono);font-variant-numeric:tabular-nums slashed-zero}
+.lead{max-width:68ch;margin-bottom:28px}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--pista);outline-offset:2px}
+
+/* layout */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100dvh}
+.side{position:sticky;top:0;height:100dvh;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px;padding:22px 14px;border-right:1px solid var(--line);background:var(--paper)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:500;padding:2px 8px 18px}
+.brand-dot{width:32px;height:32px;border-radius:9px;background:var(--pista);display:grid;place-items:center;flex:none}
+.brand-dot svg{width:24px;height:24px}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.seg{display:grid;grid-template-columns:1fr 1fr;padding:3px;margin:0 4px 18px;border-radius:10px;background:var(--sheet-2);box-shadow:inset 0 0 0 1px var(--line)}
+.seg button{min-height:32px;border-radius:7px;font-size:.875rem;font-weight:500;color:var(--muted);transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.seg button.on{background:var(--sheet);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.nav{display:flex;align-items:center;gap:11px;width:100%;text-align:left;min-height:38px;padding:7px 10px;border-radius:var(--r-ctl);color:var(--ink-2);transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.nav svg.i{color:var(--muted)}
+.nav.on{background:var(--sheet);color:var(--ink);box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.nav.on svg.i{color:var(--pista)}
+.nav .badge{margin-left:auto;font:400 .75rem var(--mono);color:var(--pista)}
+.main{padding:40px 48px 80px;max-width:1240px;width:100%}
+
+/* components */
+.card{position:relative;background:var(--sheet);border-radius:var(--r-card);padding:24px;margin-bottom:16px;box-shadow:var(--shadow),0 0 0 1px var(--line)}
+.grid{display:grid;gap:16px;margin-bottom:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))} .g3{grid-template-columns:repeat(3,minmax(0,1fr))} .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid>.card{margin-bottom:0}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 16px;border-radius:var(--r-ctl);font-weight:500;background:var(--pista);color:var(--pista-ink);border:1px solid var(--pista);text-decoration:none;transition:transform 160ms var(--ease),background-color 160ms var(--ease),border-color 160ms var(--ease)}
+.btn:active{transform:scale(.97)}
+.btn.ghost,.btn.glass,.btn.gold{background:var(--sheet);border-color:var(--line-2);color:var(--ink)}
+.btn.gold{background:var(--pista);border-color:var(--pista);color:var(--pista-ink)}
+.btn.danger{background:transparent;border-color:color-mix(in oklab,var(--red) 40%,transparent);color:var(--red)}
+.btn.sm{min-height:32px;padding:0 12px;font-size:.875rem}
+.link{color:var(--muted);font-size:.875rem;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:3px}
+.tag{display:inline-block;padding:1px 8px;border-radius:6px;font-size:.78rem;font-weight:500;color:var(--ink-2);background:var(--sheet-2);border:0}
+.tag.grey{background:transparent;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.tag.gold{background:var(--clay-soft);color:var(--clay)}
+.tag.green{background:var(--green-l);color:var(--green)} .tag.red{background:var(--red-l);color:var(--red)}
+.bar{height:5px;background:var(--sheet-2);border-radius:3px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--pista);border-radius:3px;transition:width 700ms var(--ease)}
+.chip{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;font:400 1.1rem var(--math);color:var(--ink);background:var(--sheet-2)}
+.kicker{font-size:.875rem;color:var(--muted);margin-bottom:10px}
+
+/* dashboard */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:40px;align-items:end;padding:8px 0 36px}
+.hero h1{font-size:clamp(2.4rem,3.2vw + 1rem,3.5rem);margin-bottom:16px}
+.hero .tip{max-width:58ch;color:var(--ink-2);margin-bottom:22px}
+.hero .tip b{font-weight:500;color:var(--sand);margin-right:4px}
+.cd-label{font-size:.875rem;color:var(--muted);margin:0}
+.cd{display:flex;gap:6px;margin-top:8px}
+.cd div{flex:1;background:var(--sheet);border-radius:10px;box-shadow:var(--shadow),0 0 0 1px var(--line);padding:10px 0 8px;text-align:center;font:400 1.6rem/1 var(--mono);font-variant-numeric:tabular-nums slashed-zero}
+.cd div small{display:block;font:400 .72rem var(--sans);color:var(--muted);margin-top:6px}
+.notice{display:flex;gap:12px;align-items:center;background:var(--clay-soft);border-radius:var(--r-card);padding:12px 16px;margin-bottom:16px;font-size:.94rem}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:28px;border-block:1px solid var(--line)}
+.stats div{padding:16px 20px 14px;border-left:1px solid var(--line)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:400 1.9rem/1.1 var(--mono);letter-spacing:-.03em;font-variant-numeric:tabular-nums slashed-zero}
+.stats span{font-size:.875rem;color:var(--muted)}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{min-height:34px;padding:0 12px;border-radius:var(--r-ctl);color:var(--ink-2);font-weight:500;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--line-2);transition:transform 160ms var(--ease),background-color 160ms var(--ease),color 160ms var(--ease)}
+.pill:active{transform:scale(.97)}
+.pill.on{background:var(--pista);color:var(--pista-ink);box-shadow:none}
+.target{display:flex;gap:28px;align-items:center}
+.ring{width:136px;height:136px;flex:none}
+.ring circle{fill:none;stroke-width:7}
+.ring .bg{stroke:var(--sheet-2)} .ring .fg{stroke:var(--pista);stroke-linecap:round;transition:stroke-dashoffset 900ms var(--ease)}
+.ring .n{font:400 28px var(--mono);fill:var(--ink);text-anchor:middle}
+.ring .s{font:400 9.5px var(--sans);fill:var(--muted);text-anchor:middle}
+.togo{font:400 1.8rem/1.1 var(--mono);color:var(--pista);margin-top:14px}
+.togo small{font:400 .95rem var(--sans);color:var(--muted)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;padding-top:8px;border-bottom:1px solid var(--line-2);background:repeating-linear-gradient(to top,transparent 0 36px,var(--line) 36px 37px)}
+.chart .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:6px;font:400 .78rem var(--mono);color:var(--muted)}
+.chart .col i{display:block;width:100%;max-width:26px;border-radius:4px 4px 0 0;background:#c9cdbf;min-height:2px;transition:height 400ms var(--ease)}
+.chart .col.zero i{background:var(--line-2)}
+.chart .col.today i{background:var(--pista)}
+.chart .col.today{color:var(--pista)}
+.chart-x{display:flex;gap:10px;margin-top:8px}
+.chart-x span{flex:1;text-align:center;font-size:.78rem;color:var(--muted)}
+.chart-x span.today{color:var(--ink);font-weight:500}
+.unit-row{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.unit-row:last-child{border:0;padding-bottom:0}
+.unit-row b{font-weight:500}
+.unit-row .bar{margin-top:8px}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:8px}
+
+/* quiz: the question reads like a printed paper */
+.qcard{padding:32px 36px 28px 72px}
+.qno{position:absolute;left:24px;top:30px;font:400 1rem var(--mono);color:var(--muted)}
+.qtext{font:400 1.4rem/1.45 var(--serif);margin:16px 0 24px;max-width:60ch}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;min-height:52px;padding:10px 14px;margin-bottom:8px;border-radius:10px;background:var(--sheet);box-shadow:inset 0 0 0 1px var(--line-2);font-size:1.02rem;transition:transform 160ms var(--ease),background-color 160ms var(--ease),box-shadow 160ms var(--ease)}
+.opt:not(:disabled):active{transform:scale(.99)}
+.opt:disabled{cursor:default}
+.let{width:28px;height:28px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink-2);font:500 .85rem var(--mono);display:grid;place-items:center;transition:background-color 160ms var(--ease),color 160ms var(--ease)}
+.opt.ok{background:var(--green-l);box-shadow:inset 0 0 0 1px var(--green)} .opt.ok .let{background:var(--green);color:#fff;box-shadow:none}
+.opt.bad{background:var(--red-l);box-shadow:inset 0 0 0 1px var(--red)} .opt.bad .let{background:var(--red);color:#fff;box-shadow:none}
+.opt.sel{background:var(--pista-soft);box-shadow:inset 0 0 0 1px var(--pista)} .opt.sel .let{background:var(--pista);color:var(--pista-ink);box-shadow:none}
+.fb{border-radius:10px;padding:14px 16px;margin:16px 0}
+.fb.ok{background:var(--green-l)} .fb.bad{background:var(--red-l)}
+.fb b{display:block;margin-bottom:3px;font-weight:500}
+.flag{min-height:30px;padding:0 10px;border-radius:var(--r-ctl);box-shadow:inset 0 0 0 1px var(--line-2);font-size:.82rem;color:var(--muted)}
+.flag.on{background:var(--sand-soft);color:var(--sand);box-shadow:none}
+.pick{display:block;width:100%;text-align:left;transition:box-shadow 160ms var(--ease),transform 160ms var(--ease)}
+.pick:active{transform:scale(.99)}
+.pick h2{margin:14px 0 2px}
+.pick .bar{margin-top:14px}
+.big{font:400 3.4rem/1.05 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums slashed-zero}
+
+/* mock */
+.timer{font:400 1.15rem var(--mono);font-variant-numeric:tabular-nums slashed-zero;color:var(--clay);background:var(--clay-soft);padding:5px 12px;border-radius:var(--r-ctl)}
+.timer.low{color:#fff;background:var(--red)}
+.navgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.navgrid button{aspect-ratio:1;border-radius:var(--r-ctl);box-shadow:inset 0 0 0 1px var(--line);font:400 .85rem var(--mono);color:var(--muted);transition:background-color 160ms var(--ease),transform 160ms var(--ease)}
+.navgrid button:active{transform:scale(.95)}
+.navgrid button.done{background:var(--sheet-2);color:var(--ink);box-shadow:none}
+.navgrid button.cur{background:var(--pista);color:var(--pista-ink);box-shadow:none}
+.rev{border-left:2px solid var(--line-2);padding:4px 0 4px 16px;margin-bottom:22px}
+.rev:last-child{margin-bottom:0}
+.rev.ok{border-color:var(--green)} .rev.bad{border-color:var(--red)}
+.rev p{margin-bottom:.35em}
+
+/* flashcards, formulas */
+.tabs{display:flex;gap:6px;margin-bottom:16px}
+.flip{perspective:1200px;max-width:580px;margin:24px auto;height:280px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform 500ms cubic-bezier(.77,0,.175,1);transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r-panel);background:var(--sheet);box-shadow:var(--shadow),0 0 0 1px var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:28px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face h2{font:400 1.6rem var(--serif)}
+.fx{font:400 1.7rem var(--math);color:var(--pista);margin:6px 0 10px}
+.ftools{position:sticky;top:0;z-index:5;margin:0 -12px 18px;padding:12px;background:color-mix(in oklab,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.search{width:100%;min-height:44px;padding:0 14px;border-radius:10px;border:0;box-shadow:inset 0 0 0 1px var(--line-2);font:inherit;font-size:max(16px,1rem);color:var(--ink);margin-bottom:12px;background:var(--sheet);outline:none;transition:box-shadow 160ms var(--ease)}
+.search::placeholder{color:var(--muted)}
+.search:focus{box-shadow:inset 0 0 0 2px var(--pista)}
+.fsec{margin-bottom:36px}
+.fhead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:12px}
+.fcard{background:var(--sheet);border-radius:var(--r-card);box-shadow:var(--shadow),0 0 0 1px var(--line);padding:18px 20px;display:flex;flex-direction:column;min-width:0}
+.fcard h3{margin:0}
+.fbox{font:400 1.35rem var(--math);color:var(--ink);background:var(--paper);border-radius:10px;padding:16px 12px;text-align:center;margin:12px 0;overflow-x:auto;white-space:nowrap;overscroll-behavior-x:contain}
+.fbox span{display:inline-block;transition:filter 200ms var(--ease)}
+.fbox[data-act]{cursor:pointer}
+.fbox.veil span{filter:blur(8px);user-select:none}
+.syms{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:0 0 12px;font-size:.875rem;align-items:baseline}
+.syms dt{font:400 .98rem var(--math);white-space:nowrap}
+.syms dd{margin:0;color:var(--ink-2)}
+.fnote{margin:auto 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:.875rem;color:var(--muted)}
+mark{background:var(--sand-soft);color:inherit;border-radius:2px;padding:0 2px}
+.ctable{padding:6px 24px;margin:0}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 80px minmax(0,1.1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.crow:last-child{border:0}
+.crow b{font:400 1.05rem var(--math)}
+.crow code{font:400 .92rem var(--mono)}
+
+/* topic guide */
+.tsec{margin-bottom:40px}
+.thead{display:flex;align-items:end;justify-content:space-between;gap:16px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--ink)}
+.thead h2{font:400 1.6rem/1.2 var(--serif);margin:0 0 2px}
+.topic{padding:18px 0;border-bottom:1px solid var(--line)}
+.topic h3{margin:0;font-weight:500}
+.topic p{margin:8px 0 0;max-width:72ch;color:var(--ink-2)}
+.topic .src{font:400 .78rem var(--mono);color:var(--muted)}
+.topic .trap{color:var(--ink);background:var(--red-l);border-radius:8px;padding:8px 12px;width:fit-content;max-width:72ch}
+.topic .trap b{color:var(--red);font-weight:500;margin-right:6px}
+
+.vid{display:flex;gap:14px;align-items:center;margin-top:12px;padding:8px;border-radius:12px;max-width:560px;text-decoration:none;color:inherit;background:var(--sheet);box-shadow:var(--shadow),0 0 0 1px var(--line);transition:box-shadow 160ms var(--ease),transform 160ms var(--ease)}
+.vid:active{transform:scale(.99)}
+.vthumb{position:relative;flex:none;width:128px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--sheet-2)}
+.vthumb img{display:block;width:100%;height:100%;object-fit:cover}
+.vlen{position:absolute;right:4px;bottom:4px;padding:0 5px;border-radius:4px;background:rgba(20,22,18,.82);color:#fff;font:400 .7rem/1.5 var(--mono)}
+.vtxt{min-width:0;display:flex;flex-direction:column;gap:2px}
+.vtxt b{font-weight:500;font-size:.92rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vtxt span{font-size:.8rem;color:var(--muted)}
+
+/* past exams */
+.past .card{display:flex;flex-direction:column;align-items:flex-start}
+.sits{list-style:none;margin:6px 0 0;padding:0;width:100%}
+.sits li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.sits li:last-child{border:0}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(28,30,26,.28);display:none;place-items:center;z-index:50;padding:20px}
+.modal.on{display:grid}
+.modal .card{max-width:400px;width:100%;margin:0;text-align:center;padding:28px;animation:pop 200ms var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.97) translateY(4px)}}
+
+/* motion: one entrance per screen */
+.main.enter>*{animation:rise 420ms var(--ease) both}
+.main.enter>*:nth-child(2){animation-delay:40ms}.main.enter>*:nth-child(3){animation-delay:80ms}.main.enter>*:nth-child(n+4){animation-delay:110ms}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}}
+html{scroll-behavior:smooth}
+.main{will-change:auto}
+.nav,.seg button,.btn,.pill,.opt,.vid{-webkit-tap-highlight-color:transparent}
+.fb{animation:rise 240ms var(--ease) both}
+
+@media (hover:hover) and (pointer:fine){
+  .nav:hover{color:var(--ink);background:color-mix(in oklab,var(--sheet) 60%,transparent)}
+  .seg button:not(.on):hover{color:var(--ink)}
+  .btn:hover{background:var(--pista-hi);border-color:var(--pista-hi)}
+  .btn.ghost:hover,.btn.glass:hover{background:var(--sheet-2);border-color:var(--line-2)}
+  .btn.danger:hover{background:var(--red-l)}
+  .link:hover{color:var(--ink)}
+  .pill:not(.on):hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink-2)}
+  .opt:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--ink-2)}
+  .opt:not(:disabled):hover .let{color:var(--pista);box-shadow:inset 0 0 0 1px var(--pista)}
+  .flag:hover{color:var(--ink)}
+  .pick:hover,.vid:hover{box-shadow:var(--shadow),0 0 0 1px var(--line-2)}
+  .navgrid button:not(.cur):hover{color:var(--ink);box-shadow:inset 0 0 0 1px var(--line-2)}
+}
+
+@media (max-width:980px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .side{z-index:20;height:auto;flex-direction:row;align-items:center;overflow-x:auto;padding:8px max(10px,env(safe-area-inset-left));gap:4px;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none}
+  .brand{display:none}
+  .seg{margin:0 6px 0 0;flex:none;width:150px}
+  .nav{width:auto;white-space:nowrap;min-height:44px;padding:0 12px}
+  .main{padding:24px max(16px,env(safe-area-inset-right)) calc(56px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))} .g2,.g3{grid-template-columns:minmax(0,1fr)}
+  .hero{grid-template-columns:minmax(0,1fr);gap:24px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stats div:nth-child(odd){border-left:0;padding-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .qcard{padding:22px 18px} .qno{position:static;display:block;margin-bottom:6px} .qtext{font-size:1.2rem}
+  .ftools{top:61px}
+}
+@media (max-width:520px){
+  h1{font-size:2rem}
+  .target{flex-direction:column;text-align:center} .pills{justify-content:center}
+  .unit-row{grid-template-columns:38px minmax(0,1fr)} .unit-row .btn{display:none}
+  .crow{grid-template-columns:minmax(0,1fr) auto} .crow code{grid-column:1/-1}
+  .thead{flex-direction:column;align-items:flex-start}
+  .sits li{flex-direction:column;gap:2px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+@media print{
+  body{background:#fff}
+  .side,.noprint,.modal{display:none!important}
+  .app{display:block} .main{padding:0;max-width:none}
+  .card,.fcard{box-shadow:none;border:1px solid #ccc}
+  .fcard,.crow,.rev,.fhead,.topic{break-inside:avoid} .fhead,.thead{break-after:avoid}
+  .fgrid{grid-template-columns:1fr 1fr} .fbox.veil span{filter:none}
+}
+</style>
+
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main" id="main"><noscript>Please enable JavaScript to use this app.</noscript></main>
+</div>
+<div class="modal" id="modal"><div class="card">
+  <p id="modalMsg" style="font-size:1.05rem;font-weight:500"></p>
+  <div class="row" style="justify-content:center;margin-top:16px">
+    <button class="btn ghost" id="modalNo" data-act="modalNo">Not yet</button>
+    <button class="btn" id="modalYes" data-act="modalYes">Yes</button>
+  </div>
+</div></div>
+
+<script>let SUBJ = "phys"; try { if (localStorage.getItem("csca_subject") === "math") SUBJ = "math"; } catch (e) { /* storage blocked */ }</script>
+<script src="math.js"></script>
+<script src="topics.js"></script>
+<!-- ================= DATA: edit here to add questions and formulas ================= -->
+<script>
+// Units (key -> display name, colour and the symbol shown on its icon)
+const PHYS_UNITS = {
+  mech:   {name:'Mechanics',        color:'#8fb3e8', sym:'F'},
+  therm:  {name:'Thermal Physics',  color:'#e3b27a', sym:'T'},
+  em:     {name:'Electromagnetism', color:'#b3a6e0', sym:'Ω'},
+  waves:  {name:'Waves & Optics',   color:'#86cbc3', sym:'λ'},
+  modern: {name:'Modern Physics',   color:'#e0a2b6', sym:'γ'}
+};
+
+// Question bank. id must be unique; u = unit key; o = four options; a = index of the correct option (0-3); e = worked explanation.
+// d = difficulty: 1 core (default when left out), 2 exam level, 3 challenge.
+// g = 10 m/s² unless stated.
+const PHYS_Q = [
+  // ---- Mechanics ----
+  {id:'m1', u:'mech', q:'A cyclist starts from rest and accelerates uniformly at 3 m/s² for 4 s. How far does the cyclist travel?',
+   o:['24 m','12 m','48 m','6 m'], a:0, e:'s = v₀t + ½at² = 0 + ½ × 3 × 4² = 24 m. The 12 m/s final speed is not the distance.'},
+  {id:'m2', u:'mech', q:'A ball is thrown vertically upward at 20 m/s. Ignoring air resistance, what maximum height does it reach?',
+   o:['10 m','20 m','40 m','2 m'], a:1, e:'At the top v = 0, so h = v₀²/(2g) = 400/20 = 20 m.'},
+  {id:'m3', u:'mech', q:'A 2 kg block on a frictionless horizontal surface is pulled by a horizontal force of 10 N. What is its acceleration?',
+   o:['0.2 m/s²','12 m/s²','20 m/s²','5 m/s²'], a:3, e:'a = F/m = 10/2 = 5 m/s².'},
+  {id:'m4', u:'mech', q:'A 5 kg box on a horizontal floor is pushed by a horizontal force of 30 N. The coefficient of kinetic friction is 0.2. What is the acceleration of the box?',
+   o:['2 m/s²','4 m/s²','6 m/s²','8 m/s²'], a:1, e:'Friction f = μmg = 0.2 × 5 × 10 = 10 N. Net force = 30 − 10 = 20 N, so a = 20/5 = 4 m/s².'},
+  {id:'m5', u:'mech', q:'A stone is dropped from rest from a height of 45 m. How long does it take to reach the ground?',
+   o:['1.5 s','4.5 s','3 s','9 s'], a:2, e:'h = ½gt², so t = √(2h/g) = √(90/10) = 3 s.'},
+  {id:'m6', u:'mech', q:'What is the kinetic energy of a 1000 kg car moving at 20 m/s?',
+   o:['10 kJ','20 kJ','100 kJ','200 kJ'], a:3, e:'Eₖ = ½mv² = ½ × 1000 × 20² = 200 000 J = 200 kJ.'},
+  {id:'m7', u:'mech', q:'A 2 kg trolley moving at 3 m/s collides with a stationary 1 kg trolley and they stick together. What is their common speed just after the collision?',
+   o:['1 m/s','1.5 m/s','2 m/s','3 m/s'], a:2, e:'Momentum is conserved: 2 × 3 = (2 + 1)v, so v = 2 m/s.'},
+  {id:'m8', u:'mech', q:'An object moves in a circle of radius 2 m at a constant speed of 4 m/s. What is its centripetal acceleration?',
+   o:['0.5 m/s²','2 m/s²','4 m/s²','8 m/s²'], a:3, e:'a = v²/r = 16/2 = 8 m/s², directed towards the centre.'},
+  {id:'m9', u:'mech', q:'A ball is thrown horizontally at 15 m/s from the top of a 20 m high cliff. How far from the base of the cliff does it land?',
+   o:['30 m','40 m','60 m','15 m'], a:0, e:'Fall time t = √(2h/g) = √(40/10) = 2 s. Horizontal distance = 15 × 2 = 30 m.'},
+  {id:'m10', u:'mech', q:'A motor lifts a 50 kg load vertically through 4 m in 10 s at constant speed. What is the useful power output of the motor?',
+   o:['20 W','200 W','500 W','2000 W'], a:1, e:'Work = mgh = 50 × 10 × 4 = 2000 J. Power = W/t = 2000/10 = 200 W.'},
+  {id:'m11', u:'mech', q:'A spring of spring constant 100 N/m is compressed by 0.2 m. How much elastic potential energy is stored in it?',
+   o:['2 J','4 J','10 J','20 J'], a:0, e:'E = ½kx² = ½ × 100 × 0.2² = 2 J.'},
+  {id:'m12', u:'mech', q:'A satellite moves from one circular orbit to another with 4 times the radius. Compared with before, its orbital speed is',
+   o:['one quarter as large','half as large','twice as large','unchanged'], a:1, e:'Gravity provides the centripetal force: GMm/r² = mv²/r, so v = √(GM/r). With r four times larger, v is √(1/4) = ½ of its old value.'},
+
+  // ---- Thermal Physics ----
+  {id:'t1', u:'therm', q:'How much heat is needed to raise the temperature of 2 kg of water by 10 °C? (c = 4200 J/(kg·°C))',
+   o:['84 000 J','8400 J','42 000 J','420 000 J'], a:0, e:'Q = mcΔT = 2 × 4200 × 10 = 84 000 J.'},
+  {id:'t2', u:'therm', q:'The volume of a fixed mass of ideal gas is halved at constant temperature. Its pressure',
+   o:['halves','stays the same','quadruples','doubles'], a:3, e:'Boyle\'s law: pV is constant at fixed temperature, so halving V doubles p.'},
+  {id:'t3', u:'therm', q:'A fixed mass of ideal gas occupies 2 L at 300 K. It is heated at constant pressure to 450 K. What is its new volume?',
+   o:['1.3 L','2.5 L','3 L','4.5 L'], a:2, e:'At constant pressure V/T is constant: V₂ = 2 × 450/300 = 3 L.'},
+  {id:'t4', u:'therm', q:'A gas absorbs 500 J of heat and does 200 J of work on its surroundings. What is the change in its internal energy?',
+   o:['+700 J','+300 J','−300 J','−700 J'], a:1, e:'First law: ΔU = heat absorbed − work done by the gas = 500 − 200 = +300 J.'},
+  {id:'t5', u:'therm', q:'How much heat is needed to melt 0.5 kg of ice at 0 °C? (Latent heat of fusion = 3.3 × 10⁵ J/kg)',
+   o:['1.65 × 10⁵ J','3.3 × 10⁵ J','6.6 × 10⁵ J','1.65 × 10⁴ J'], a:0, e:'Q = mL = 0.5 × 3.3 × 10⁵ = 1.65 × 10⁵ J. The temperature stays at 0 °C while the ice melts.'},
+  {id:'t6', u:'therm', q:'In each cycle a heat engine takes in 1000 J from the hot reservoir and rejects 600 J to the cold reservoir. What is its efficiency?',
+   o:['25%','60%','67%','40%'], a:3, e:'Work done = 1000 − 600 = 400 J. Efficiency = W/Q_H = 400/1000 = 40%.'},
+  {id:'t7', u:'therm', q:'The absolute temperature of an ideal gas is a measure of',
+   o:['the total potential energy of its molecules','the number of molecules in the gas','the average translational kinetic energy of its molecules','the size of its molecules'], a:2, e:'For an ideal gas the average translational kinetic energy per molecule is (3/2)kT, so it is proportional to the absolute temperature.'},
+  {id:'t8', u:'therm', q:'A gas in a sealed rigid container is at 27 °C and 1.0 × 10⁵ Pa. It is heated to 327 °C. What is the new pressure?',
+   o:['1.2 × 10⁵ Pa','2.0 × 10⁵ Pa','1.21 × 10⁶ Pa','5.0 × 10⁴ Pa'], a:1, e:'Use kelvin: 300 K → 600 K. At constant volume p/T is constant, so the pressure doubles to 2.0 × 10⁵ Pa.'},
+
+  // ---- Electromagnetism ----
+  {id:'e1', u:'em', q:'Two point charges attract each other with force F. If the distance between them is doubled, the force becomes',
+   o:['F/4','F/2','2F','4F'], a:0, e:'Coulomb\'s law: F ∝ 1/r². Doubling r divides the force by 4.'},
+  {id:'e2', u:'em', q:'A 12 V battery of negligible internal resistance is connected to a 4 Ω and a 2 Ω resistor in series. What is the current?',
+   o:['0.5 A','2 A','3 A','6 A'], a:1, e:'Total resistance = 4 + 2 = 6 Ω. I = V/R = 12/6 = 2 A.'},
+  {id:'e3', u:'em', q:'A 12 Ω resistor and a 4 Ω resistor are connected in parallel. What is their combined resistance?',
+   o:['16 Ω','8 Ω','3 Ω','0.33 Ω'], a:2, e:'1/R = 1/12 + 1/4 = 4/12, so R = 3 Ω. (Shortcut: product/sum = 48/16.) It must be smaller than the smallest resistor.'},
+  {id:'e4', u:'em', q:'A current of 2 A flows through a 10 Ω resistor. What power is dissipated in the resistor?',
+   o:['40 W','20 W','5 W','200 W'], a:0, e:'P = I²R = 2² × 10 = 40 W.'},
+  {id:'e5', u:'em', q:'A straight wire of length 0.5 m carries a current of 4 A at right angles to a uniform magnetic field of 0.2 T. What is the force on the wire?',
+   o:['0.04 N','0.4 N','2.5 N','4 N'], a:1, e:'F = BIL = 0.2 × 4 × 0.5 = 0.4 N.'},
+  {id:'e6', u:'em', q:'A 10 μF capacitor is charged to 100 V. How much energy does it store?',
+   o:['0.5 J','0.1 J','0.001 J','0.05 J'], a:3, e:'E = ½CV² = ½ × 10 × 10⁻⁶ × 100² = 0.05 J.'},
+  {id:'e7', u:'em', q:'An ideal transformer has 200 turns on the primary coil and 50 turns on the secondary. If the primary voltage is 240 V, what is the secondary voltage?',
+   o:['960 V','480 V','60 V','120 V'], a:2, e:'V₂/V₁ = N₂/N₁, so V₂ = 240 × 50/200 = 60 V (a step-down transformer).'},
+  {id:'e8', u:'em', q:'The magnetic flux through each turn of a 100-turn coil rises steadily from 0.02 Wb to 0.05 Wb in 0.1 s. What is the induced emf?',
+   o:['300 V','30 V','3 V','0.3 V'], a:1, e:'ε = NΔΦ/Δt = 100 × (0.05 − 0.02)/0.1 = 30 V.'},
+  {id:'e9', u:'em', q:'A charge of 2 × 10⁻⁶ C is placed in a uniform electric field of strength 500 N/C. What is the electric force on it?',
+   o:['4 × 10⁻⁹ N','2.5 × 10⁻⁴ N','1 × 10⁻⁶ N','1 × 10⁻³ N'], a:3, e:'F = qE = 2 × 10⁻⁶ × 500 = 1 × 10⁻³ N.'},
+  {id:'e10', u:'em', q:'A charged particle enters a uniform magnetic field with its velocity at right angles to the field. Ignoring gravity, the particle',
+   o:['speeds up along a straight line','moves in a circle at constant speed','moves along a parabola','slows down and stops'], a:1, e:'The magnetic force qvB is always perpendicular to the velocity, so it does no work. The speed stays constant and the force acts as a centripetal force, giving a circular path.'},
+  {id:'e11', u:'em', q:'A battery of emf 9 V and internal resistance 1 Ω is connected to an 8 Ω resistor. What is the voltage across the terminals of the battery?',
+   o:['1 V','7.2 V','8 V','9 V'], a:2, e:'I = ε/(R + r) = 9/(8 + 1) = 1 A. Terminal voltage = IR = 1 × 8 = 8 V (1 V is lost across the internal resistance).'},
+  {id:'e12', u:'em', q:'How much work is done by the electric field when a charge of 2 C moves through a potential difference of 6 V?',
+   o:['0.33 J','3 J','8 J','12 J'], a:3, e:'W = qV = 2 × 6 = 12 J.'},
+
+  // ---- Waves & Optics ----
+  {id:'w1', u:'waves', q:'A wave has a frequency of 5 Hz and a wavelength of 0.4 m. What is its speed?',
+   o:['0.08 m/s','2 m/s','12.5 m/s','20 m/s'], a:1, e:'v = fλ = 5 × 0.4 = 2 m/s.'},
+  {id:'w2', u:'waves', q:'Light travels from air into glass of refractive index 1.5. What is the speed of light in the glass? (c = 3 × 10⁸ m/s)',
+   o:['4.5 × 10⁸ m/s','3 × 10⁸ m/s','2 × 10⁸ m/s','1.5 × 10⁸ m/s'], a:2, e:'v = c/n = 3 × 10⁸/1.5 = 2 × 10⁸ m/s.'},
+  {id:'w3', u:'waves', q:'An object is placed 36 cm from a converging lens of focal length 12 cm. How far from the lens is the image formed?',
+   o:['48 cm','24 cm','9 cm','18 cm'], a:3, e:'1/v = 1/f − 1/u = 1/12 − 1/36 = 2/36, so v = 18 cm. The image is real, inverted and half the size of the object.'},
+  {id:'w4', u:'waves', q:'What is the critical angle for light travelling from a medium of refractive index 2 into air?',
+   o:['30°','45°','60°','90°'], a:0, e:'sin C = 1/n = 1/2, so C = 30°. Beyond this angle total internal reflection occurs.'},
+  {id:'w5', u:'waves', q:'What is the period of a simple pendulum of length 0.4 m? (g = 10 m/s², π ≈ 3.14)',
+   o:['12.6 s','2.51 s','1.26 s','0.63 s'], a:2, e:'T = 2π√(L/g) = 2π√(0.04) = 2π × 0.2 ≈ 1.26 s.'},
+  {id:'w6', u:'waves', q:'In a double-slit experiment the slits are 0.5 mm apart, the screen is 2 m away and the light has wavelength 500 nm. What is the spacing between adjacent bright fringes?',
+   o:['2 mm','1 mm','0.5 mm','4 mm'], a:0, e:'Δy = λL/d = (500 × 10⁻⁹ × 2)/(0.5 × 10⁻³) = 2 × 10⁻³ m = 2 mm.'},
+  {id:'w7', u:'waves', q:'When a sound wave passes from air into water, which quantity stays the same?',
+   o:['Frequency','Wavelength','Speed','Both speed and wavelength'], a:0, e:'Frequency is set by the source and does not change at a boundary. Sound travels faster in water, so its wavelength increases (λ = v/f).'},
+  {id:'w8', u:'waves', q:'A person stands 2 m in front of a plane mirror. How far is the person from their own image?',
+   o:['8 m','4 m','2 m','1 m'], a:1, e:'The image is as far behind the mirror as the object is in front: 2 m + 2 m = 4 m.'},
+
+  // ---- Modern Physics ----
+  {id:'p1', u:'modern', q:'What is the energy of a photon of light of frequency 6 × 10¹⁴ Hz? (h = 6.6 × 10⁻³⁴ J·s)',
+   o:['4.0 × 10⁻¹⁹ J','1.1 × 10⁻⁴⁸ J','4.0 × 10⁻²⁰ J','2.0 × 10⁻¹⁹ J'], a:0, e:'E = hf = 6.6 × 10⁻³⁴ × 6 × 10¹⁴ = 3.96 × 10⁻¹⁹ J ≈ 4.0 × 10⁻¹⁹ J.'},
+  {id:'p2', u:'modern', q:'Photons of energy 6 eV strike a metal whose work function is 2.5 eV. What is the maximum kinetic energy of the emitted photoelectrons?',
+   o:['8.5 eV','3.5 eV','2.4 eV','2.5 eV'], a:1, e:'Einstein\'s equation: Eₖ(max) = hf − W₀ = 6 − 2.5 = 3.5 eV.'},
+  {id:'p3', u:'modern', q:'Light above the threshold frequency shines on a metal surface. If the intensity is increased while the frequency is kept the same,',
+   o:['the maximum kinetic energy of the photoelectrons increases','the threshold frequency decreases','more photoelectrons are emitted per second','no photoelectrons are emitted'], a:2, e:'Higher intensity means more photons per second, so more electrons are emitted. Each photon still carries the same energy hf, so the maximum kinetic energy does not change.'},
+  {id:'p4', u:'modern', q:'A radioactive isotope has a half-life of 8 days. What fraction of a sample remains undecayed after 24 days?',
+   o:['1/3','1/4','1/8','1/16'], a:2, e:'24 days = 3 half-lives. Fraction remaining = (½)³ = 1/8.'},
+  {id:'p5', u:'modern', q:'Uranium-238 (atomic number 92) emits an alpha particle. What are the mass number A and atomic number Z of the daughter nucleus?',
+   o:['A = 234, Z = 90','A = 238, Z = 93','A = 234, Z = 92','A = 236, Z = 90'], a:0, e:'An alpha particle is a helium nucleus (A = 4, Z = 2). So A = 238 − 4 = 234 and Z = 92 − 2 = 90 (thorium-234).'},
+  {id:'p6', u:'modern', q:'An electron in a hydrogen atom falls from the n = 3 level (−1.51 eV) to the n = 2 level (−3.40 eV). What is the energy of the emitted photon?',
+   o:['12.09 eV','10.2 eV','4.91 eV','1.89 eV'], a:3, e:'Photon energy = E₃ − E₂ = (−1.51) − (−3.40) = 1.89 eV.'},
+  {id:'p7', u:'modern', q:'How much energy is released when 1 g of mass is completely converted into energy? (c = 3 × 10⁸ m/s)',
+   o:['3 × 10⁵ J','3 × 10⁸ J','9 × 10¹³ J','9 × 10¹⁶ J'], a:2, e:'E = mc² = 1 × 10⁻³ × (3 × 10⁸)² = 9 × 10¹³ J. Remember to convert grams to kilograms.'},
+  {id:'p8', u:'modern', q:'In beta-minus decay, the nucleus',
+   o:['loses 4 from its mass number and 2 from its atomic number','keeps its atomic number and loses 1 from its mass number','loses 1 from its atomic number and keeps its mass number','gains 1 in atomic number and keeps its mass number'], a:3, e:'A neutron changes into a proton and emits an electron (and an antineutrino). The mass number is unchanged and the atomic number rises by 1.'},
+  // ================= Harder questions (d: 2 = exam level, 3 = challenge) =================
+  // ---- Mechanics ----
+  {id:'m13', u:'mech', d:2, q:'A car travelling at 20 m/s brakes with constant deceleration and comes to rest after 50 m. How long does the braking take?',
+   o:['2.5 s','4 s','10 s','5 s'], a:3, e:'With constant deceleration the average speed is (20 + 0)/2 = 10 m/s, so t = 50/10 = 5 s. (Check: a = v²/(2s) = 4 m/s² and t = v/a = 5 s.)'},
+  {id:'m14', u:'mech', d:2, q:'A stone is thrown vertically upward from the ground at 30 m/s. Ignoring air resistance, for how long is it more than 40 m above the ground?',
+   o:['1 s','2 s','4 s','6 s'], a:1, e:'Height h = 30t − 5t². Setting h = 40 gives t² − 6t + 8 = 0, so t = 2 s (going up) and t = 4 s (coming down). It is above 40 m for 4 − 2 = 2 s.'},
+  {id:'m15', u:'mech', d:2, q:'A train starts from rest, accelerates uniformly to 12 m/s in 4 s, travels at that speed for 6 s, then decelerates uniformly to rest in 2 s. What is its average speed for the whole journey?',
+   o:['6 m/s','8 m/s','12 m/s','9 m/s'], a:3, e:'Distance is the area under the v–t graph: ½ × 4 × 12 + 6 × 12 + ½ × 2 × 12 = 24 + 72 + 12 = 108 m. Total time = 12 s, so average speed = 108/12 = 9 m/s.'},
+  {id:'m16', u:'mech', d:2, q:'A block slides down a rough plane inclined at 37° to the horizontal. The coefficient of kinetic friction is 0.25. What is its acceleration? (sin 37° = 0.6, cos 37° = 0.8)',
+   o:['2 m/s²','4 m/s²','6 m/s²','8 m/s²'], a:1, e:'a = g(sin θ − μ cos θ) = 10 × (0.6 − 0.25 × 0.8) = 10 × 0.4 = 4 m/s². Ignoring friction gives the 6 m/s² trap.'},
+  {id:'m17', u:'mech', d:3, q:'Masses of 3 kg and 2 kg hang from the ends of a light string that passes over a frictionless pulley. The system is released. What is the tension in the string?',
+   o:['24 N','20 N','25 N','30 N'], a:0, e:'Acceleration a = (3 − 2)g/(3 + 2) = 2 m/s². For the 2 kg mass moving up: T − 20 = 2 × 2, so T = 24 N. The tension lies between the two weights (20 N and 30 N).'},
+  {id:'m18', u:'mech', d:2, q:'Blocks A (2 kg) and B (3 kg) rest in contact on a frictionless floor. A horizontal force of 10 N pushes on A, which pushes B ahead of it. What force does A exert on B?',
+   o:['4 N','5 N','6 N','10 N'], a:2, e:'Both blocks accelerate together: a = 10/(2 + 3) = 2 m/s². The only horizontal force on B is the push from A, so F = 3 × 2 = 6 N.'},
+  {id:'m19', u:'mech', d:2, q:'A 60 kg person stands on a scale in a lift that is accelerating upward at 2 m/s². What does the scale read?',
+   o:['480 N','600 N','1200 N','720 N'], a:3, e:'N − mg = ma, so N = m(g + a) = 60 × 12 = 720 N. The 480 N option is for a downward acceleration of 2 m/s².'},
+  {id:'m20', u:'mech', d:3, q:'A 4 kg box rests on a horizontal floor. The coefficient of static friction is 0.5 and of kinetic friction is 0.4. A horizontal force of 15 N is applied to the box. What is the friction force on it?',
+   o:['15 N','16 N','20 N','0 N'], a:0, e:'Maximum static friction = 0.5 × 40 = 20 N, which is more than 15 N, so the box does not move. Static friction just balances the push: 15 N. (16 N would apply only if it were sliding.)'},
+  {id:'m21', u:'mech', d:2, q:'A 0.5 kg ball hits a wall at 8 m/s and rebounds along the same line at 6 m/s. The contact lasts 0.02 s. What is the average force of the wall on the ball?',
+   o:['50 N','100 N','350 N','700 N'], a:2, e:'The velocity reverses, so Δp = 0.5 × (6 − (−8)) = 7 kg·m/s. F = Δp/Δt = 7/0.02 = 350 N. Subtracting the speeds instead of adding gives the 50 N trap.'},
+  {id:'m22', u:'mech', d:3, q:'A 1 kg ball moving at 6 m/s makes a head-on elastic collision with a stationary 2 kg ball. What is the speed of the 2 kg ball after the collision?',
+   o:['2 m/s','3 m/s','6 m/s','4 m/s'], a:3, e:'For an elastic collision with a stationary target, v₂ = 2m₁u/(m₁ + m₂) = 2 × 1 × 6/3 = 4 m/s (the 1 kg ball rebounds at 2 m/s). Check: momentum 6 = −2 + 8; kinetic energy 18 J = 2 J + 16 J.'},
+  {id:'m23', u:'mech', d:3, q:'A 3 kg trolley moving at 4 m/s collides with a stationary 1 kg trolley and they stick together. How much kinetic energy is lost in the collision?',
+   o:['6 J','12 J','18 J','24 J'], a:0, e:'Momentum: 3 × 4 = 4v, so v = 3 m/s. Kinetic energy before = ½ × 3 × 16 = 24 J; after = ½ × 4 × 9 = 18 J. Loss = 6 J.'},
+  {id:'m24', u:'mech', d:2, q:'A block sliding at 6 m/s on a rough horizontal floor comes to rest after travelling 9 m. What is the coefficient of kinetic friction?',
+   o:['0.1','0.2','0.3','0.4'], a:1, e:'Work done by friction equals the kinetic energy lost: μmg·s = ½mv². So μ = v²/(2gs) = 36/(2 × 10 × 9) = 0.2. The mass cancels.'},
+  {id:'m25', u:'mech', d:3, q:'A 0.5 kg bob on a light string of length 0.8 m is released from rest with the string horizontal. What is the tension in the string as the bob passes through its lowest point?',
+   o:['5 N','10 N','20 N','15 N'], a:3, e:'Energy: v² = 2gL = 16 m²/s². At the bottom T − mg = mv²/L, so T = 5 + 0.5 × 16/0.8 = 5 + 10 = 15 N (three times the weight).'},
+  {id:'m26', u:'mech', d:2, q:'A car goes round a flat circular bend of radius 80 m. The coefficient of static friction between the tyres and the road is 0.5. What is the greatest speed at which it can take the bend without skidding?',
+   o:['10 m/s','20 m/s','28 m/s','40 m/s'], a:1, e:'Friction provides the centripetal force: μmg = mv²/r, so v = √(μgr) = √(0.5 × 10 × 80) = √400 = 20 m/s.'},
+  {id:'m27', u:'mech', d:3, q:'A small cart is released from rest on a frictionless track that leads into a vertical circular loop of radius 2 m. From what minimum height above the bottom of the loop must it start in order to stay on the track at the top?',
+   o:['2 m','4 m','5 m','6 m'], a:2, e:'At the top the minimum speed satisfies mg = mv²/R, so v² = gR. Energy: mgh = mg(2R) + ½mv² = 2.5mgR, so h = 2.5R = 5 m. Starting at 4 m (the height of the loop) is not enough.'},
+  {id:'m28', u:'mech', d:2, q:'A planet has twice the mass and twice the radius of the Earth. What is the acceleration of free fall at its surface? (On Earth g = 10 m/s²)',
+   o:['5 m/s²','2.5 m/s²','10 m/s²','20 m/s²'], a:0, e:'g = GM/R². Doubling M doubles g; doubling R divides it by 4. So g = 10 × 2/4 = 5 m/s².'},
+  {id:'m29', u:'mech', d:3, q:'Two satellites move in circular orbits round the same planet. The orbital radius of B is 4 times that of A. What is the ratio of their periods, T_B : T_A?',
+   o:['8 : 1','2 : 1','4 : 1','16 : 1'], a:0, e:'For circular orbits T² ∝ r³ (Kepler\'s third law). (T_B/T_A)² = 4³ = 64, so T_B/T_A = 8.'},
+  {id:'m30', u:'mech', d:3, q:'A 1000 kg car has an engine working at a constant power of 60 kW. At the moment its speed is 20 m/s the total resistive force is 1000 N. What is its acceleration at that moment?',
+   o:['1 m/s²','2 m/s²','3 m/s²','4 m/s²'], a:1, e:'Driving force F = P/v = 60 000/20 = 3000 N. Net force = 3000 − 1000 = 2000 N, so a = 2000/1000 = 2 m/s².'},
+
+  // ---- Thermal Physics ----
+  {id:'t9', u:'therm', d:2, q:'0.2 kg of water at 80 °C is mixed with 0.3 kg of water at 20 °C in an insulated container. What is the final temperature?',
+   o:['40 °C','44 °C','50 °C','56 °C'], a:1, e:'Heat lost = heat gained: 0.2(80 − T) = 0.3(T − 20), so 16 − 0.2T = 0.3T − 6 and T = 44 °C. The 50 °C trap is the plain average, which ignores the different masses.'},
+  {id:'t10', u:'therm', d:3, q:'0.1 kg of ice at 0 °C is added to 0.4 kg of water at 50 °C in an insulated container. What is the final temperature? (Take c = 4000 J/(kg·°C) for water and L = 3.2 × 10⁵ J/kg for ice.)',
+   o:['16 °C','30 °C','24 °C','40 °C'], a:2, e:'Heat to melt the ice = 0.1 × 3.2 × 10⁵ = 32 000 J. Then 0.4 × 4000 × (50 − T) = 32 000 + 0.1 × 4000 × T, so 80 000 − 1600T = 32 000 + 400T and T = 24 °C. Forgetting the latent heat gives 40 °C.'},
+  {id:'t11', u:'therm', d:2, q:'A fixed mass of ideal gas occupies 3 L at 2 × 10⁵ Pa and 300 K. What volume does it occupy at 1 × 10⁵ Pa and 400 K?',
+   o:['2 L','4.5 L','6 L','8 L'], a:3, e:'pV/T is constant: V₂ = V₁ × (p₁/p₂) × (T₂/T₁) = 3 × 2 × 400/300 = 8 L.'},
+  {id:'t12', u:'therm', d:3, q:'A gas expands at a constant pressure of 2 × 10⁵ Pa from 1 × 10⁻³ m³ to 3 × 10⁻³ m³ while absorbing 1000 J of heat. What is the change in its internal energy?',
+   o:['+400 J','+600 J','+1000 J','+1400 J'], a:1, e:'Work done by the gas = pΔV = 2 × 10⁵ × 2 × 10⁻³ = 400 J. First law: ΔU = Q − W(by gas) = 1000 − 400 = +600 J.'},
+  {id:'t13', u:'therm', d:3, q:'The temperature of an ideal gas is raised from 27 °C to 327 °C. By what factor does the root-mean-square speed of its molecules increase?',
+   o:['1.41 times','2 times','4 times','12.1 times'], a:0, e:'In kelvin the temperature doubles (300 K → 600 K). Mean kinetic energy ∝ T, so speed ∝ √T and it increases by √2 ≈ 1.41. The kinetic energy doubles, not the speed.'},
+  {id:'t14', u:'therm', d:3, q:'An air bubble of volume 2 cm³ forms at the bottom of a lake 20 m deep and rises to the surface at constant temperature. What is its volume just below the surface? (Atmospheric pressure = 1 × 10⁵ Pa, density of water = 1000 kg/m³)',
+   o:['3 cm³','4 cm³','6 cm³','8 cm³'], a:2, e:'Pressure at the bottom = 1 × 10⁵ + ρgh = 1 × 10⁵ + 1000 × 10 × 20 = 3 × 10⁵ Pa. Boyle\'s law: V = 2 × (3 × 10⁵)/(1 × 10⁵) = 6 cm³. Leaving out atmospheric pressure at the bottom gives the 4 cm³ trap.'},
+
+  // ---- Electromagnetism ----
+  {id:'e13', u:'em', d:2, q:'Two point charges repel each other with force F. One of the charges is doubled and the distance between them is halved. What is the new force?',
+   o:['2F','4F','8F','16F'], a:2, e:'F ∝ q₁q₂/r². Doubling one charge gives ×2; halving r gives ×4. New force = 8F.'},
+  {id:'e14', u:'em', d:3, q:'Point charges of +4 μC and −4 μC are 0.6 m apart. What is the magnitude of the electric field at the point midway between them? (k = 9 × 10⁹ N·m²/C²)',
+   o:['0','2 × 10⁵ N/C','4 × 10⁵ N/C','8 × 10⁵ N/C'], a:3, e:'Each charge is 0.3 m away and gives E = kq/r² = 9 × 10⁹ × 4 × 10⁻⁶/0.09 = 4 × 10⁵ N/C. Between opposite charges both fields point the same way (towards the negative charge), so they add: 8 × 10⁵ N/C.'},
+  {id:'e15', u:'em', d:2, q:'A particle of mass 2 × 10⁻⁸ kg and charge 4 × 10⁻⁶ C is accelerated from rest through a potential difference of 100 V. What speed does it reach?',
+   o:['100 m/s','200 m/s','400 m/s','4 × 10⁴ m/s'], a:1, e:'qV = ½mv², so v² = 2qV/m = 2 × 4 × 10⁻⁶ × 100/(2 × 10⁻⁸) = 4 × 10⁴ and v = 200 m/s. Forgetting the square root gives the last option.'},
+  {id:'e16', u:'em', d:2, q:'Two parallel metal plates 2 cm apart have a potential difference of 400 V between them. What is the force on a charge of 3 × 10⁻⁹ C placed between the plates?',
+   o:['6 × 10⁻⁵ N','6 × 10⁻⁷ N','1.2 × 10⁻⁶ N','2.4 × 10⁻⁸ N'], a:0, e:'E = V/d = 400/0.02 = 2 × 10⁴ V/m. F = qE = 3 × 10⁻⁹ × 2 × 10⁴ = 6 × 10⁻⁵ N. Leaving d in centimetres gives 6 × 10⁻⁷ N.'},
+  {id:'e17', u:'em', d:3, q:'A 12 V battery of negligible internal resistance is connected to a 2 Ω resistor in series with a parallel pair of resistors, 6 Ω and 3 Ω. What is the current in the 6 Ω resistor?',
+   o:['0.5 A','1 A','2 A','3 A'], a:1, e:'The parallel pair is 6 × 3/(6 + 3) = 2 Ω, so the total is 4 Ω and the battery current is 3 A. Voltage across the pair = 3 × 2 = 6 V, so the 6 Ω resistor carries 6/6 = 1 A (the 3 Ω carries 2 A).'},
+  {id:'e18', u:'em', d:3, q:'A battery drives a current of 3 A through a 2 Ω resistor. When the resistor is replaced by a 5 Ω resistor, the current is 1.5 A. What is the emf of the battery?',
+   o:['6 V','7.5 V','9 V','12 V'], a:2, e:'ε = I(R + r) in both cases: 3(2 + r) = 1.5(5 + r), so 6 + 3r = 7.5 + 1.5r and r = 1 Ω. Then ε = 3 × (2 + 1) = 9 V.'},
+  {id:'e19', u:'em', d:2, q:'A lamp is marked "12 V, 24 W". Assuming its resistance stays constant, what power does it use when connected to a 6 V supply?',
+   o:['3 W','6 W','12 W','24 W'], a:1, e:'R = V²/P = 144/24 = 6 Ω. At 6 V: P = V²/R = 36/6 = 6 W. Halving the voltage quarters the power; it does not halve it.'},
+  {id:'e20', u:'em', d:3, q:'Resistors R₁ = 4 Ω and R₂ = 12 Ω are connected in parallel across a battery. What is the ratio of the power dissipated in them, P₁ : P₂?',
+   o:['1 : 3','3 : 1','1 : 9','9 : 1'], a:1, e:'In parallel both have the same voltage, so P = V²/R and P₁ : P₂ = R₂ : R₁ = 3 : 1. (In series, with the same current, it would be 1 : 3.)'},
+  {id:'e21', u:'em', d:2, q:'A uniform wire has a resistance of 16 Ω. It is cut into two equal halves, which are then connected in parallel. What is the resistance of the combination?',
+   o:['4 Ω','8 Ω','16 Ω','32 Ω'], a:0, e:'Each half has resistance 8 Ω. Two 8 Ω resistors in parallel give 8/2 = 4 Ω.'},
+  {id:'e22', u:'em', d:3, q:'A charged particle moves in a circle in a uniform magnetic field. If its speed is doubled, the time it takes to complete one circle',
+   o:['is halved','is doubled','is four times as long','stays the same'], a:3, e:'r = mv/(qB), so the radius doubles. The period T = 2πr/v = 2πm/(qB) does not depend on the speed: a faster particle travels round a proportionally bigger circle.'},
+  {id:'e23', u:'em', d:2, q:'A metal rod 0.5 m long slides at 4 m/s along two parallel rails, at right angles to a uniform magnetic field of 0.3 T. The rails are joined by a 3 Ω resistor and all other resistance is negligible. What is the current in the resistor?',
+   o:['0.6 A','1.8 A','0.2 A','0.1 A'], a:2, e:'Induced emf ε = BLv = 0.3 × 0.5 × 4 = 0.6 V. Current I = ε/R = 0.6/3 = 0.2 A.'},
+  {id:'e24', u:'em', d:3, q:'A power station sends 100 kW of electrical power at 10 kV along cables with a total resistance of 5 Ω. How much power is lost as heat in the cables?',
+   o:['20 MW','5 kW','500 W','50 W'], a:2, e:'Current I = P/V = 100 000/10 000 = 10 A. Power lost = I²R = 100 × 5 = 500 W. Using V²/R with the full 10 kV is wrong: that voltage is not across the cables.'},
+
+  // ---- Waves & Optics ----
+  {id:'w9', u:'waves', d:2, q:'A crest of a water wave travels 12 m in 4 s. The distance between neighbouring crests is 1.5 m. What is the frequency of the wave?',
+   o:['0.5 Hz','2 Hz','4.5 Hz','18 Hz'], a:1, e:'Speed v = 12/4 = 3 m/s and wavelength λ = 1.5 m, so f = v/λ = 3/1.5 = 2 Hz.'},
+  {id:'w10', u:'waves', d:3, q:'A 0.5 kg mass on a spring of spring constant 200 N/m oscillates on a smooth horizontal surface with amplitude 0.1 m. What is its maximum speed?',
+   o:['0.5 m/s','1 m/s','2 m/s','4 m/s'], a:2, e:'Energy: ½kA² = ½mv², so v = A√(k/m) = 0.1 × √400 = 0.1 × 20 = 2 m/s. The speed is greatest at the equilibrium position.'},
+  {id:'w11', u:'waves', d:2, q:'A simple pendulum has a period of 2 s on Earth. What is its period on a planet where the acceleration of free fall is one quarter of the Earth\'s?',
+   o:['8 s','4 s','2 s','1 s'], a:1, e:'T = 2π√(L/g), so T ∝ 1/√g. With g four times smaller, T is √4 = 2 times longer: 4 s.'},
+  {id:'w12', u:'waves', d:2, q:'A ray of light passes from air into a liquid. The angle of incidence is 45° and the angle of refraction is 30°. What is the refractive index of the liquid? (sin 45° = 0.707)',
+   o:['1.73','1.50','1.22','1.41'], a:3, e:'n = sin i / sin r = 0.707/0.5 = 1.41 (which is √2).'},
+  {id:'w13', u:'waves', d:3, q:'An object is placed 6 cm from a converging lens of focal length 10 cm. The image is',
+   o:['virtual, 15 cm from the lens on the same side as the object','real, 15 cm from the lens on the opposite side','virtual, 3.75 cm from the lens on the same side as the object','real, 3.75 cm from the lens on the opposite side'], a:0, e:'1/v = 1/f − 1/u = 1/10 − 1/6 = −1/15, so v = −15 cm. The negative sign means a virtual image on the object\'s side. The object is inside the focal length, so the lens acts as a magnifying glass (magnification 15/6 = 2.5).'},
+  {id:'w14', u:'waves', d:3, q:'In a double-slit experiment with light of wavelength 600 nm the fringe spacing is 1.2 mm. The light is changed to 400 nm and the distance to the screen is doubled. What is the new fringe spacing?',
+   o:['0.4 mm','0.8 mm','1.6 mm','3.6 mm'], a:2, e:'Δy = λL/d. The wavelength factor is 400/600 = 2/3 and the distance factor is 2, so Δy = 1.2 × (2/3) × 2 = 1.6 mm.'},
+
+  // ---- Modern Physics ----
+  {id:'p9', u:'modern', d:2, q:'The work function of a metal is 3.3 × 10⁻¹⁹ J. What is its threshold frequency for the photoelectric effect? (h = 6.6 × 10⁻³⁴ J·s)',
+   o:['5 × 10¹⁵ Hz','2 × 10¹⁵ Hz','5 × 10¹⁴ Hz','2 × 10¹⁴ Hz'], a:2, e:'At the threshold hf₀ = W₀, so f₀ = W₀/h = 3.3 × 10⁻¹⁹/(6.6 × 10⁻³⁴) = 5 × 10¹⁴ Hz.'},
+  {id:'p10', u:'modern', d:3, q:'Photons of energy 4.5 eV strike a metal whose work function is 2.3 eV. What stopping voltage is needed to reduce the photoelectric current to zero?',
+   o:['2.2 V','2.3 V','4.5 V','6.8 V'], a:0, e:'Maximum kinetic energy = 4.5 − 2.3 = 2.2 eV. The stopping voltage must remove all of it: eV = 2.2 eV, so V = 2.2 V.'},
+  {id:'p11', u:'modern', d:3, q:'A large number of hydrogen atoms are excited to the n = 4 energy level. How many different photon energies can be emitted as they return to the ground state?',
+   o:['3','4','6','8'], a:2, e:'Any pair of levels gives one possible transition. From four levels there are 4 × 3/2 = 6 pairs: 4→3, 4→2, 4→1, 3→2, 3→1 and 2→1.'},
+  {id:'p12', u:'modern', d:2, q:'The activity of a radioactive sample falls from 800 Bq to 100 Bq in 12 hours. What is the half-life of the isotope?',
+   o:['6 h','3 h','1.5 h','4 h'], a:3, e:'800 → 400 → 200 → 100 is three halvings, so 12 hours is 3 half-lives and the half-life is 4 h.'},
+  {id:'p13', u:'modern', d:3, q:'Thorium-232 (Z = 90) decays through a series of alpha and beta-minus decays to lead-208 (Z = 82). How many of each decay take place?',
+   o:['4 alpha and 6 beta','6 alpha and 4 beta','6 alpha and 2 beta','8 alpha and 4 beta'], a:1, e:'Only alpha decay changes the mass number: (232 − 208)/4 = 6 alpha decays. These lower Z by 12, to 78. Each beta-minus decay raises Z by 1, so 82 − 78 = 4 beta decays are needed.'},
+  {id:'p14', u:'modern', d:2, q:'What is the energy of a photon of red light of wavelength 660 nm? (h = 6.6 × 10⁻³⁴ J·s, c = 3 × 10⁸ m/s)',
+   o:['1 × 10⁻¹⁹ J','3 × 10⁻¹⁹ J','3 × 10⁻²⁸ J','4.4 × 10⁻⁴⁰ J'], a:1, e:'E = hc/λ = 6.6 × 10⁻³⁴ × 3 × 10⁸/(6.6 × 10⁻⁷) = 3 × 10⁻¹⁹ J. Remember 660 nm = 6.6 × 10⁻⁷ m; leaving it as 660 gives the 3 × 10⁻²⁸ J trap.'}
+];
+
+// Formula sheet and flashcards. n = name, f = formula, s = symbols as [symbol, meaning and unit], d = short note.
+const PHYS_FORMULAS = {
+  mech: [
+    {n:'Velocity (uniform acceleration)', f:'v = v₀ + at', s:[['v','final velocity (m/s)'],['v₀','initial velocity (m/s)'],['a','acceleration (m/s²)'],['t','time (s)']], d:'Only for constant acceleration in a straight line.'},
+    {n:'Displacement (uniform acceleration)', f:'s = v₀t + ½at²', s:[['s','displacement (m)'],['v₀','initial velocity (m/s)'],['a','acceleration (m/s²)'],['t','time (s)']], d:'For free fall from rest: h = ½gt².'},
+    {n:'Velocity–displacement relation', f:'v² = v₀² + 2as', s:[['v','final velocity (m/s)'],['v₀','initial velocity (m/s)'],['a','acceleration (m/s²)'],['s','displacement (m)']], d:'Use it when the time is not given.'},
+    {n:'Newton\'s second law', f:'F = ma', s:[['F','net force (N)'],['m','mass (kg)'],['a','acceleration (m/s²)']], d:'F is the resultant of all forces, not just one of them.'},
+    {n:'Kinetic friction', f:'f = μN', s:[['f','friction force (N)'],['μ','coefficient of friction (no unit)'],['N','normal force (N)']], d:'On a level floor N = mg.'},
+    {n:'Hooke\'s law', f:'F = kx', s:[['F','spring force (N)'],['k','spring constant (N/m)'],['x','extension or compression (m)']], d:'Valid up to the elastic limit.'},
+    {n:'Momentum', f:'p = mv', s:[['p','momentum (kg·m/s)'],['m','mass (kg)'],['v','velocity (m/s)']], d:'Total momentum is conserved when no net external force acts.'},
+    {n:'Impulse', f:'FΔt = Δp', s:[['F','force (N)'],['Δt','time the force acts (s)'],['Δp','change in momentum (kg·m/s)']], d:'Impulse equals the change in momentum.'},
+    {n:'Work', f:'W = Fs cos θ', s:[['W','work done (J)'],['F','force (N)'],['s','displacement (m)'],['θ','angle between force and displacement']], d:'A force at right angles to the motion does no work.'},
+    {n:'Kinetic energy', f:'Eₖ = ½mv²', s:[['Eₖ','kinetic energy (J)'],['m','mass (kg)'],['v','speed (m/s)']], d:'Net work done equals the change in kinetic energy.'},
+    {n:'Gravitational potential energy', f:'Eₚ = mgh', s:[['Eₚ','potential energy (J)'],['m','mass (kg)'],['g','10 m/s²'],['h','height (m)']], d:'Valid near the Earth\'s surface.'},
+    {n:'Elastic potential energy', f:'E = ½kx²', s:[['E','stored energy (J)'],['k','spring constant (N/m)'],['x','extension or compression (m)']], d:'Energy stored in a stretched or compressed spring.'},
+    {n:'Power', f:'P = W/t = Fv', s:[['P','power (W)'],['W','work done (J)'],['t','time (s)'],['F','force (N)'],['v','speed (m/s)']], d:'Power is the rate of doing work.'},
+    {n:'Centripetal acceleration', f:'a = v²/r = ω²r', s:[['a','centripetal acceleration (m/s²)'],['v','speed (m/s)'],['r','radius (m)'],['ω','angular speed (rad/s)']], d:'Points towards the centre. Centripetal force F = mv²/r.'},
+    {n:'Universal gravitation', f:'F = GMm/r²', s:[['F','gravitational force (N)'],['G','6.67 × 10⁻¹¹ N·m²/kg²'],['M, m','the two masses (kg)'],['r','distance between centres (m)']], d:'For a circular orbit: v = √(GM/r).'}
+  ],
+  therm: [
+    {n:'Kelvin temperature', f:'T = t + 273', s:[['T','absolute temperature (K)'],['t','Celsius temperature (°C)']], d:'Always use kelvin in gas-law calculations.'},
+    {n:'Specific heat capacity', f:'Q = mcΔT', s:[['Q','heat (J)'],['m','mass (kg)'],['c','specific heat capacity (J/(kg·°C))'],['ΔT','temperature change (°C or K)']], d:'Heat to change temperature without a change of state.'},
+    {n:'Latent heat', f:'Q = mL', s:[['Q','heat (J)'],['m','mass (kg)'],['L','specific latent heat (J/kg)']], d:'Heat to change state. The temperature stays constant.'},
+    {n:'Ideal gas equation', f:'pV = nRT', s:[['p','pressure (Pa)'],['V','volume (m³)'],['n','amount of gas (mol)'],['R','8.31 J/(mol·K)'],['T','temperature (K)']], d:'For a fixed mass of gas pV/T is constant.'},
+    {n:'Boyle\'s law', f:'p₁V₁ = p₂V₂', s:[['p','pressure'],['V','volume (same unit on both sides)']], d:'Constant temperature.'},
+    {n:'Charles\'s law', f:'V₁/T₁ = V₂/T₂', s:[['V','volume'],['T','absolute temperature (K)']], d:'Constant pressure.'},
+    {n:'Pressure law', f:'p₁/T₁ = p₂/T₂', s:[['p','pressure'],['T','absolute temperature (K)']], d:'Constant volume.'},
+    {n:'First law of thermodynamics', f:'ΔU = Q + W', s:[['ΔU','change in internal energy (J)'],['Q','heat absorbed by the gas (J)'],['W','work done on the gas (J)']], d:'W is negative when the gas does work on its surroundings.'},
+    {n:'Heat engine efficiency', f:'η = W/Q_H = 1 − Q_C/Q_H', s:[['η','efficiency'],['W','work output (J)'],['Q_H','heat taken in (J)'],['Q_C','heat rejected (J)']], d:'Always less than 100%.'},
+    {n:'Mean molecular kinetic energy', f:'Eₖ = (3/2)kT', s:[['Eₖ','mean kinetic energy per molecule (J)'],['k','1.38 × 10⁻²³ J/K'],['T','temperature (K)']], d:'Temperature measures the average kinetic energy of the molecules.'}
+  ],
+  em: [
+    {n:'Coulomb\'s law', f:'F = kq₁q₂/r²', s:[['F','force (N)'],['k','9 × 10⁹ N·m²/C²'],['q₁, q₂','the two charges (C)'],['r','separation (m)']], d:'Like charges repel, unlike charges attract.'},
+    {n:'Electric field strength', f:'E = F/q', s:[['E','field strength (N/C or V/m)'],['F','force (N)'],['q','charge (C)']], d:'In a uniform field between parallel plates: E = V/d.'},
+    {n:'Work done by an electric field', f:'W = qV', s:[['W','work done (J)'],['q','charge (C)'],['V','potential difference (V)']], d:'1 eV is the work done on one electron by 1 V.'},
+    {n:'Capacitance', f:'C = Q/V', s:[['C','capacitance (F)'],['Q','charge (C)'],['V','voltage (V)']], d:'Energy stored: E = ½CV².'},
+    {n:'Current', f:'I = Q/t', s:[['I','current (A)'],['Q','charge (C)'],['t','time (s)']], d:'Current is the charge flowing per second.'},
+    {n:'Ohm\'s law', f:'V = IR', s:[['V','voltage (V)'],['I','current (A)'],['R','resistance (Ω)']], d:'For a resistor at constant temperature.'},
+    {n:'Resistors in series', f:'R = R₁ + R₂', s:[['R','total resistance (Ω)'],['R₁, R₂','individual resistances (Ω)']], d:'Same current through each resistor.'},
+    {n:'Resistors in parallel', f:'1/R = 1/R₁ + 1/R₂', s:[['R','total resistance (Ω)'],['R₁, R₂','individual resistances (Ω)']], d:'Same voltage across each. The total is smaller than the smallest resistor.'},
+    {n:'Electrical power', f:'P = VI = I²R = V²/R', s:[['P','power (W)'],['V','voltage (V)'],['I','current (A)'],['R','resistance (Ω)']], d:'Energy used: W = Pt.'},
+    {n:'Closed-circuit Ohm\'s law', f:'I = ε/(R + r)', s:[['I','current (A)'],['ε','emf (V)'],['R','external resistance (Ω)'],['r','internal resistance (Ω)']], d:'Terminal voltage = ε − Ir.'},
+    {n:'Force on a current-carrying wire', f:'F = BIL sin θ', s:[['F','force (N)'],['B','magnetic flux density (T)'],['I','current (A)'],['L','length of wire in the field (m)'],['θ','angle between wire and field']], d:'Maximum when the wire is at right angles to the field.'},
+    {n:'Lorentz force', f:'F = qvB', s:[['F','force (N)'],['q','charge (C)'],['v','speed (m/s)'],['B','magnetic flux density (T)']], d:'For v at right angles to B. Circular path of radius r = mv/(qB).'},
+    {n:'Faraday\'s law', f:'ε = NΔΦ/Δt', s:[['ε','induced emf (V)'],['N','number of turns'],['ΔΦ','change in flux (Wb)'],['Δt','time taken (s)']], d:'The emf equals the rate of change of flux linkage.'},
+    {n:'Motional emf', f:'ε = BLv', s:[['ε','induced emf (V)'],['B','magnetic flux density (T)'],['L','length of the conductor (m)'],['v','speed at right angles to the field (m/s)']], d:'For a rod cutting straight across the field lines.'},
+    {n:'Ideal transformer', f:'V₁/V₂ = N₁/N₂', s:[['V₁, V₂','primary and secondary voltages (V)'],['N₁, N₂','numbers of turns']], d:'Power in = power out: V₁I₁ = V₂I₂.'}
+  ],
+  waves: [
+    {n:'Wave speed', f:'v = fλ', s:[['v','wave speed (m/s)'],['f','frequency (Hz)'],['λ','wavelength (m)']], d:'Frequency does not change when a wave enters a new medium.'},
+    {n:'Period and frequency', f:'T = 1/f', s:[['T','period (s)'],['f','frequency (Hz)']], d:'The period is the time for one complete oscillation.'},
+    {n:'Simple pendulum period', f:'T = 2π√(L/g)', s:[['T','period (s)'],['L','length (m)'],['g','10 m/s²']], d:'Does not depend on the mass or on a small amplitude.'},
+    {n:'Mass–spring period', f:'T = 2π√(m/k)', s:[['T','period (s)'],['m','mass (kg)'],['k','spring constant (N/m)']], d:'Does not depend on the amplitude.'},
+    {n:'Refractive index', f:'n = c/v', s:[['n','refractive index (no unit)'],['c','speed of light in vacuum (m/s)'],['v','speed of light in the medium (m/s)']], d:'n is always 1 or more.'},
+    {n:'Snell\'s law', f:'n₁ sin θ₁ = n₂ sin θ₂', s:[['n₁, n₂','refractive indices'],['θ₁, θ₂','angles measured from the normal']], d:'Light bends towards the normal when it enters a denser medium.'},
+    {n:'Critical angle', f:'sin C = 1/n', s:[['C','critical angle'],['n','refractive index of the denser medium']], d:'Total internal reflection for angles greater than C (dense medium to air).'},
+    {n:'Thin lens equation', f:'1/f = 1/u + 1/v', s:[['f','focal length'],['u','object distance'],['v','image distance (same unit for all three)']], d:'Magnification m = v/u.'},
+    {n:'Double-slit fringe spacing', f:'Δy = λL/d', s:[['Δy','fringe spacing (m)'],['λ','wavelength (m)'],['L','distance from slits to screen (m)'],['d','slit separation (m)']], d:'Convert mm and nm to metres first.'}
+  ],
+  modern: [
+    {n:'Photon energy', f:'E = hf = hc/λ', s:[['E','photon energy (J)'],['h','6.63 × 10⁻³⁴ J·s'],['f','frequency (Hz)'],['c','3 × 10⁸ m/s'],['λ','wavelength (m)']], d:'Higher frequency means more energy per photon.'},
+    {n:'Photoelectric equation', f:'Eₖ(max) = hf − W₀', s:[['Eₖ(max)','maximum kinetic energy of the photoelectrons'],['hf','photon energy'],['W₀','work function of the metal']], d:'Threshold frequency f₀ = W₀/h. Intensity changes the number of electrons, not their energy.'},
+    {n:'de Broglie wavelength', f:'λ = h/p', s:[['λ','wavelength (m)'],['h','6.63 × 10⁻³⁴ J·s'],['p','momentum (kg·m/s)']], d:'Matter has wave properties; p = mv.'},
+    {n:'Energy-level transition', f:'hf = E_high − E_low', s:[['hf','photon energy'],['E_high, E_low','energies of the two levels']], d:'A photon is emitted when an electron drops to a lower level.'},
+    {n:'Hydrogen energy levels', f:'Eₙ = −13.6 eV / n²', s:[['Eₙ','energy of level n (eV)'],['n','level number (1, 2, 3, …)']], d:'n = 1 is the ground state.'},
+    {n:'Radioactive decay', f:'N = N₀ (½)^(t/T)', s:[['N','nuclei remaining'],['N₀','nuclei at the start'],['t','time elapsed'],['T','half-life (same unit as t)']], d:'After each half-life, half of what was left remains.'},
+    {n:'Mass–energy equivalence', f:'E = Δm c²', s:[['E','energy released (J)'],['Δm','mass defect (kg)'],['c','3 × 10⁸ m/s']], d:'Convert the mass to kilograms first.'},
+    {n:'Alpha decay', f:'A → A − 4,  Z → Z − 2', s:[['A','mass number'],['Z','atomic number']], d:'The nucleus emits a helium-4 nucleus.'},
+    {n:'Beta-minus decay', f:'A unchanged,  Z → Z + 1', s:[['A','mass number'],['Z','atomic number']], d:'A neutron becomes a proton and emits an electron.'}
+  ]
+};
+
+// Constants shown at the end of the formula sheet. n = name, s = symbol, v = value.
+const PHYS_CONSTANTS = [
+  {n:'Acceleration of free fall', s:'g', v:'10 m/s²'},
+  {n:'Speed of light in vacuum', s:'c', v:'3.0 × 10⁸ m/s'},
+  {n:'Planck constant', s:'h', v:'6.63 × 10⁻³⁴ J·s'},
+  {n:'Elementary charge', s:'e', v:'1.6 × 10⁻¹⁹ C'},
+  {n:'Electron-volt', s:'1 eV', v:'1.6 × 10⁻¹⁹ J'},
+  {n:'Electron mass', s:'mₑ', v:'9.11 × 10⁻³¹ kg'},
+  {n:'Coulomb constant', s:'k', v:'9.0 × 10⁹ N·m²/C²'},
+  {n:'Gravitational constant', s:'G', v:'6.67 × 10⁻¹¹ N·m²/kg²'},
+  {n:'Molar gas constant', s:'R', v:'8.31 J/(mol·K)'},
+  {n:'Boltzmann constant', s:'k', v:'1.38 × 10⁻²³ J/K'},
+  {n:'Specific heat capacity of water', s:'c', v:'4200 J/(kg·°C)'},
+  {n:'Absolute zero', s:'0 K', v:'−273 °C'}
+];
+
+// Daily study tips (one per day, cycling)
+const PHYS_TIPS = [
+  'Write the formula before you put in numbers. It catches most slips.',
+  'In gas-law questions, convert °C to kelvin first. It is the most common trap.',
+  'You have 75 seconds per question. If one takes longer than 2 minutes, guess, flag it and move on.',
+  'Check units in the options. Often two of the four choices can be ruled out by units alone.',
+  'Redo your mistakes from the Notebook before starting new questions.',
+  'For collisions, start with momentum conservation. Energy is conserved only in elastic collisions.',
+  'Draw a quick force diagram for every mechanics question, even the easy ones.',
+  'Short daily sessions beat one long weekly session. Today\'s 10 takes about ten minutes.',
+  'Read the last line of the question first, so you know which quantity you are looking for.',
+  'Run through the flashcards for five minutes before bed. Sleep helps formulas stick.',
+  'When stuck between two options, estimate the order of magnitude. One of them is usually way off.',
+  'Sit one full 48-question mock each week to build your pacing.'
+];
+const M = SUBJ === 'math';
+const UNITS = M ? MATH_UNITS : PHYS_UNITS, Q = M ? MATH_Q : PHYS_Q, FORMULAS = M ? MATH_FORMULAS : PHYS_FORMULAS;
+const CONSTANTS = M ? MATH_CONSTANTS : PHYS_CONSTANTS, TIPS = M ? MATH_TIPS : PHYS_TIPS, TOPICS = M ? MATH_TOPICS : PHYS_TOPICS;
+const SUBJ_NAME = M ? 'Mathematics' : 'Physics';
+document.title = 'CSCA ' + SUBJ_NAME;
+</script>
+
+<!-- ================= APP LOGIC ================= -->
+<script>
+'use strict';
+// ---------- Constants ----------
+const KEY = M ? 'csca_math_v1' : 'csca_physics_v1'; // each subject keeps its own progress
+const EXAM = new Date('2026-12-19T00:00:00+08:00').getTime();      // first exam day, Beijing time
+const EXAM_END = new Date('2026-12-21T00:00:00+08:00').getTime();  // end of the sitting
+const REG_CLOSE = new Date('2026-12-03T00:00:00+08:00').getTime(); // end of 2 Dec, Beijing time
+const SEC_PER_Q = 75;                                              // 1.25 min per question
+const TARGETS = [60, 70, 80, 90, 100];
+const LETTERS = ['A', 'B', 'C', 'D'];
+const LEVELS = {1: 'Core', 2: 'Exam level', 3: 'Challenge'};                // question difficulty names
+const QMAP = {}; Q.forEach(q => { QMAP[q.id] = q; });
+const NAV = [
+  ['dash', 'Dashboard', 'M3 12l9-8 9 8M5 10v10h14V10'],
+  ['practice', 'Practice', 'M4 20h4L20 8l-4-4L4 16v4z'],
+  ['mock', 'Mock test', 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2'],
+  ['daily', 'Today\'s 10', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
+  ['notebook', 'Notebook', 'M5 4h13v16H5zM9 4v16'],
+  ['cards', 'Flashcards', 'M4 8h12v11H4zM8 5h12v11'],
+  ['formulas', 'Formula sheet', 'M17 5H7l6 7-6 7h10'],
+  ['topics', 'Topic guide', 'M4 5h7v14H4zM13 5h7v14h-7'],
+  ['past', 'Past exams', 'M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h4']
+];
+
+
+// ---------- Storage ----------
+const LIVE_KEY = KEY + '_live'; // a mock test that is still running
+function blank() { return {ans: {}, flags: {}, days: {}, mocks: [], target: 80, daily: {}, level: 'all'}; }
+function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+function load() { // read saved progress, skipping anything missing or damaged
+  const d = blank();
+  try {
+    const r = JSON.parse(localStorage.getItem(KEY));
+    if (isObj(r)) {
+      if (isObj(r.ans)) Object.keys(r.ans).forEach(id => {
+        const a = r.ans[id], n = isObj(a) ? Math.floor(+a.n) : 0;
+        if (n > 0) d.ans[id] = {n: n, c: Math.max(0, Math.min(n, Math.floor(+a.c) || 0)), last: !!a.last};
+      });
+      if (isObj(r.flags)) Object.keys(r.flags).forEach(id => { if (r.flags[id]) d.flags[id] = true; });
+      if (isObj(r.days)) Object.keys(r.days).forEach(k => { if (+r.days[k] > 0) d.days[k] = Math.floor(+r.days[k]); });
+      if (Array.isArray(r.mocks)) d.mocks = r.mocks.filter(m => isObj(m) && isFinite(m.score) && m.n > 0)
+        .map(m => ({d: typeof m.d === 'string' ? m.d : 'Earlier', score: Math.max(0, Math.min(100, Math.round(+m.score))), n: Math.floor(+m.n), correct: +m.correct || 0}));
+      if (TARGETS.indexOf(r.target) >= 0) d.target = r.target;
+      if (r.level === 1 || r.level === 2 || r.level === 3) d.level = r.level;
+      if (isObj(r.daily) && r.daily.n > 0 && isFinite(r.daily.score)) d.daily = r.daily;
+    }
+  } catch (e) { /* storage unavailable or unreadable: start fresh */ }
+  return d;
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+function saveLive() { // keep a running mock safe if the window is closed or reloaded
+  try {
+    if (mock && !mock.result) localStorage.setItem(LIVE_KEY, JSON.stringify({ids: mock.ids, picks: mock.picks, i: mock.i, end: mock.end}));
+    else localStorage.removeItem(LIVE_KEY);
+  } catch (e) { /* ignore */ }
+}
+function loadLive() { // resume a mock after a restart
+  try {
+    const r = JSON.parse(localStorage.getItem(LIVE_KEY));
+    if (isObj(r) && Array.isArray(r.ids) && r.ids.length && r.ids.every(id => QMAP[id]) && +r.end > 0) { // if time ran out while closed, tick() submits it on start
+      const picks = {};
+      if (isObj(r.picks)) r.ids.forEach(id => { const p = r.picks[id]; if (p === 0 || p === 1 || p === 2 || p === 3) picks[id] = p; });
+      return {ids: r.ids, picks: picks, i: Math.max(0, Math.min(r.ids.length - 1, Math.floor(+r.i) || 0)), end: +r.end, result: null};
+    }
+    localStorage.removeItem(LIVE_KEY);
+  } catch (e) { /* ignore */ }
+  return null;
+}
+let S = load();
+
+// ---------- App state (not saved) ----------
+let view = NAV.some(n => n[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'dash'; // index.html#formulas opens that page
+let session = null;   // practice / daily / notebook run
+let mock = loadLive(); // mock test in progress (resumed after a restart) or its result
+let cards = null;     // flashcard run
+let nbTab = 'mistakes';
+let fSearch = '';     // formula sheet: search text, unit filter, self-test mode
+let fUnit = 'all';
+let fHide = false;
+let modalCb = null;
+
+// ---------- Helpers ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+function dayKey(d) { d = d || new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+function rng(seed) { // small seeded random generator (mulberry32)
+  return function () {
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, rnd) {
+  rnd = rnd || Math.random;
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function unitTag(u) { return '<span class="tag">' + esc(UNITS[u].name) + '</span>'; }
+function qLevel(q) { return LEVELS[q.d] ? q.d : 1; }
+function inLevel(q) { return S.level === 'all' || qLevel(q) === S.level; } // matches the level chosen on the Practice page
+function levelTag(q) { const d = qLevel(q); return '<span class="tag ' + ['', 'grey', 'gold', 'red'][d] + '">' + LEVELS[d] + '</span>'; }
+function cheer(pct) {
+  if (pct >= 90) return 'Outstanding! You are exam-ready on these.';
+  if (pct >= 70) return 'Great work. A little polish and you are there.';
+  if (pct >= 50) return 'Good effort. Review the explanations and try again.';
+  return 'Every mistake is a lesson. Check the Notebook and have another go.';
+}
+
+// ---------- Progress and stats ----------
+function record(id, ok) {
+  const a = S.ans[id] || (S.ans[id] = {n: 0, c: 0, last: false});
+  a.n++; if (ok) a.c++; a.last = ok;
+  const k = dayKey(); S.days[k] = (S.days[k] || 0) + 1;
+  save();
+}
+function totals() {
+  let n = 0, c = 0;
+  Object.keys(S.ans).forEach(id => { n += S.ans[id].n; c += S.ans[id].c; });
+  return {n: n, c: c, acc: n ? Math.round(c / n * 100) : null};
+}
+function streak() {
+  const d = new Date();
+  if (!S.days[dayKey(d)]) d.setDate(d.getDate() - 1); // today not started yet: count up to yesterday
+  let s = 0;
+  while (S.days[dayKey(d)]) { s++; d.setDate(d.getDate() - 1); }
+  return s;
+}
+function bestMock() { return S.mocks.length ? Math.max.apply(null, S.mocks.map(m => m.score)) : null; }
+function estimate() { // last 3 mocks, or overall accuracy if no mocks yet
+  if (S.mocks.length) { const l = S.mocks.slice(-3); return {v: Math.round(l.reduce((s, m) => s + m.score, 0) / l.length), src: l.length > 1 ? 'your last ' + l.length + ' mocks' : 'your last mock'}; }
+  const t = totals();
+  return t.n ? {v: t.acc, src: 'your practice accuracy'} : null;
+}
+function mistakes() { return Q.filter(q => S.ans[q.id] && S.ans[q.id].n && !S.ans[q.id].last); }
+function flagged() { return Q.filter(q => S.flags[q.id]); }
+function unitMastery(u) {
+  const qs = Q.filter(q => q.u === u), done = qs.filter(q => S.ans[q.id] && S.ans[q.id].last).length;
+  return {done: done, all: qs.length, pct: qs.length ? Math.round(done / qs.length * 100) : 0};
+}
+function dailyIds() { // 2 per unit, fixed for the calendar day
+  const rnd = rng(hash('csca-' + dayKey()));
+  let ids = [];
+  Object.keys(UNITS).forEach(u => { ids = ids.concat(shuffle(Q.filter(q => q.u === u), rnd).slice(0, 2).map(q => q.id)); });
+  return shuffle(ids, rnd).slice(0, 10);
+}
+function dailyDone() { return S.daily && S.daily.date === dayKey(); }
+function smartOrder(qs) { // not-yet-mastered questions first
+  const rank = q => { const a = S.ans[q.id]; return !a ? 1 : a.last ? 2 : 0; };
+  return shuffle(qs).sort((x, y) => rank(x) - rank(y)).map(q => q.id);
+}
+
+// ---------- Rendering: shell ----------
+function renderSide() {
+  $('side').innerHTML =
+    '<div class="brand"><div class="brand-dot">' + '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M71 30.5A28 28 0 1 0 71 69.5" fill="none" stroke="#f3f7ef" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="50" r="10.5" fill="#d9b779"/></svg>' + '</div><div>CSCA ' + SUBJ_NAME + '<small>Exam prep</small></div></div>' +
+    '<div class="seg" role="group" aria-label="Subject">' + [['phys', 'Physics'], ['math', 'Math']].map(x => '<button class="' + (SUBJ === x[0] ? 'on' : '') + '" data-act="subject" data-arg="' + x[0] + '" aria-pressed="' + (SUBJ === x[0]) + '">' + x[1] + '</button>').join('') + '</div>' +
+    NAV.map(n => '<button class="nav' + (view === n[0] ? ' on' : '') + '" data-act="go" data-arg="' + n[0] + '">' +
+      icon(n[2]) + esc(n[1]) +
+      (n[0] === 'daily' && dailyDone() ? '<span class="badge">Done</span>' : '') +
+      (n[0] === 'mock' && mock && !mock.result ? '<span class="badge">Live</span>' : '') + '</button>').join('') +
+    '';
+}
+function render() {
+  renderSide();
+  const pages = {dash: pageDash, practice: pagePractice, mock: pageMock, daily: pageDaily, notebook: pageNotebook, cards: pageCards, formulas: pageFormulas, topics: pageTopics, past: pagePast};
+  $('main').innerHTML = (session && session.home === view) ? pageSession() : pages[view]();
+  tick();
+}
+function go(v) { view = v; try { history.replaceState(null, '', '#' + v); } catch (e) { /* file:// may refuse */ } render(); window.scrollTo(0, 0); const m = $('main'); m.classList.remove('enter'); void m.offsetWidth; m.classList.add('enter'); clearTimeout(go.t); go.t = setTimeout(() => m.classList.remove('enter'), 700); }
+
+
+// ---------- Live countdown and mock timer ----------
+let lastDay = '';
+function tick() {
+  const now = Date.now(), ms = EXAM - now;
+  if ($('cd-d')) {
+    const s = Math.max(0, Math.floor(ms / 1000));
+    $('cd-d').textContent = Math.floor(s / 86400);
+    $('cd-h').textContent = pad(Math.floor(s % 86400 / 3600));
+    $('cd-m').textContent = pad(Math.floor(s % 3600 / 60));
+    $('cd-s').textContent = pad(s % 60);
+  }
+  if (mock && !mock.result) {
+    const left = Math.max(0, Math.ceil((mock.end - now) / 1000));
+    const t = $('mockTimer');
+    if (t) { t.textContent = pad(Math.floor(left / 60)) + ':' + pad(left % 60); t.classList.toggle('low', left < 60); }
+    if (left <= 0) { closeModal(); submitMock(true); return; }
+  }
+  const day = dayKey(); // a new calendar day: refresh so Today's 10, the streak and the chart roll over
+  if (day !== lastDay) {
+    const started = lastDay !== ''; lastDay = day;
+    if (started && !(session && session.home === view) && (document.activeElement || {}).tagName !== 'INPUT') render();
+  }
+}
+
+// ---------- Dashboard ----------
+const ICONS = { // small line icons for the stat cards
+  done: 'M8.5 12l2.5 2.5 4.5-5M12 21a9 9 0 100-18 9 9 0 000 18z',
+  aim: 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 16a4 4 0 100-8 4 4 0 000 8z',
+  fire: 'M12 3c1 4 5 5.5 5 10a5 5 0 01-10 0c0-2 .8-3.2 2-4.2 0 2 .8 3.2 2 3.2 0-3-1-5 1-9z',
+  cup: 'M8 4h8v6a4 4 0 01-8 0V4zM8 6H5a3 3 0 003 4M16 6h3a3 3 0 01-3 4M12 14v4M8 20h8'
+};
+function icon(d) { return '<svg class="i" viewBox="0 0 24 24"><path d="' + d + '"/></svg>'; }
+function statCard(ic, color, value, label) {
+  return '<div class="card stat"><span class="chip" style="--c:' + color + '">' + icon(ICONS[ic]) + '</span><div><b>' + value + '</b><span class="l">' + label + '</span></div></div>';
+}
+function scoreRing(est, target) { // donut showing the estimated score, with a gold marker at the target
+  const C = 2 * Math.PI * 50, a = target / 100 * 2 * Math.PI - Math.PI / 2;
+  const on = est !== null && est >= target;
+  return '<svg class="ring" viewBox="0 0 120 120"><circle class="bg" cx="60" cy="60" r="50"/>' +
+    '<circle class="fg" cx="60" cy="60" r="50" transform="rotate(-90 60 60)" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - (est || 0) / 100)).toFixed(1) + '"' + (on ? ' style="stroke:var(--green)"' : '') + '/>' +
+    '<circle cx="' + (60 + 50 * Math.cos(a)).toFixed(1) + '" cy="' + (60 + 50 * Math.sin(a)).toFixed(1) + '" r="6" style="fill:var(--gold);stroke:#fff;stroke-width:3"/>' +
+    '<text class="n" x="60" y="66">' + (est === null ? '–' : est) + '</text><text class="s" x="60" y="82">estimated score</text></svg>';
+}
+function pageDash() {
+  const t = totals(), st = streak(), bm = bestMock(), est = estimate(), now = Date.now();
+  const tip = TIPS[Math.floor(now / 864e5) % TIPS.length];
+  const hour = new Date().getHours();
+  const hello = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+
+  // Header: today's date as the title, the plan as the line under it
+  const today = new Date().toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'});
+  const mast = Object.keys(UNITS).reduce((n, u) => n + unitMastery(u).done, 0);
+  let h = '<header class="hero"><div><p class="kicker">' + esc(SUBJ_NAME) + ' · ' + mast + ' of ' + Q.length + ' questions mastered</p><h1>' + esc(today) + '</h1>' +
+    '<p class="tip"><b>Tip</b> ' + esc(tip) + '</p><div class="row">' +
+    '<button class="btn" data-act="go" data-arg="daily">' + (dailyDone() ? 'Today’s 10 is done' : 'Start today’s 10') + '</button>' +
+    '<button class="btn ghost" data-act="go" data-arg="mock">Sit a mock</button></div></div><div class="hero-r">';
+  if (now < EXAM) {
+    h += '<div class="cd-label">Until 19 Dec, Beijing time</div>' +
+      '<div class="cd"><div><span id="cd-d">0</span><small>days</small></div><div><span id="cd-h">00</span><small>hours</small></div>' +
+      '<div><span id="cd-m">00</span><small>min</small></div><div><span id="cd-s">00</span><small>sec</small></div></div>';
+  } else if (now < EXAM_END) h += '<div class="cd-label">The exam days are here.</div>';
+  else h += '<div class="cd-label">The December 2026 sitting is over. Dates for the next one are announced on csca.cn.</div>';
+  h += '</div></header>';
+
+  if (now < REG_CLOSE) {
+    const d = Math.floor((REG_CLOSE - now) / 864e5);
+    h += '<div class="notice"><span class="tag gold">Reminder</span><span>Registration for the 19–20 Dec sitting closes on <b>2 Dec (Beijing time)</b> at csca.cn. ' +
+      (d < 1 ? 'That is less than a day away.' : d === 1 ? 'Only 1 day left.' : d + ' days left.') + '</span></div>';
+  }
+
+  // Stats: four figures on one ruled strip
+  h += '<div class="stats">' + [[t.n, 'answered'], [t.acc === null ? '–' : t.acc + '%', 'accuracy'], [st, 'day streak'], [bm === null ? '–' : bm + '/100', 'best mock']]
+    .map(x => '<div><b>' + x[0] + '</b><span>' + x[1] + '</span></div>').join('') + '</div>';
+
+  // Target score
+  h += '<div class="grid g2"><div class="card"><h2>Target score</h2><div class="target">' + scoreRing(est ? est.v : null, S.target) + '<div>' +
+    '<div class="pills">' + TARGETS.map(x => '<button class="pill' + (S.target === x ? ' on' : '') + '" data-act="target" data-arg="' + x + '">' + x + '</button>').join('') + '</div>';
+  if (!est) h += '<p class="muted small" style="margin-top:14px">Answer a few questions or sit a mock and your estimate will appear here.</p>';
+  else {
+    const gap = S.target - est.v;
+    h += (gap > 0 ? '<div class="togo">' + gap + ' <small>points to go</small></div>' : '<div class="togo" style="color:var(--green)">On target!</div>') +
+      '<p class="muted small" style="margin-top:6px">Based on ' + est.src + '.</p>';
+  }
+  h += '</div></div></div>';
+
+  // Last 7 days chart
+  const days = [];
+  for (let i = 6; i >= 0; i--) { const d = new Date(); d.setDate(d.getDate() - i); days.push({n: S.days[dayKey(d)] || 0, l: d.toLocaleDateString('en-GB', {weekday: 'short'}), today: i === 0}); }
+  const max = Math.max.apply(null, days.map(d => d.n).concat(1)), week = days.reduce((s, d) => s + d.n, 0);
+  h += '<div class="card"><div class="row spread"><h2>Last 7 days</h2><span class="muted small">' + week + ' answered this week</span></div><div class="chart">' +
+    days.map(d => '<div class="col' + (d.today ? ' today' : '') + (d.n ? '' : ' zero') + '">' + (d.n ? '<span>' + d.n + '</span>' : '') + '<i style="height:' + Math.round(d.n / max * 82) + '%"></i></div>').join('') +
+    '</div><div class="chart-x">' + days.map(d => '<span' + (d.today ? ' class="today"' : '') + '>' + (d.today ? 'Today' : d.l) + '</span>').join('') + '</div></div></div>';
+
+  // Unit progress
+  h += '<div class="card"><h2>Progress by unit</h2><p class="muted small" style="margin-bottom:4px">A question counts as mastered once your latest answer to it is correct.</p>' +
+    Object.keys(UNITS).map(u => { const m = unitMastery(u); return '<div class="unit-row">' + unitChip(u) +
+      '<div><div class="row spread"><b>' + esc(UNITS[u].name) + '</b><span class="muted small">' + m.done + ' / ' + m.all + ' mastered</span></div>' +
+      '<div class="bar"><i style="width:' + m.pct + '%"></i></div></div>' +
+      '<button class="btn ghost sm" data-act="practice" data-arg="' + u + '">Practise</button></div>'; }).join('') + '</div>';
+
+  h += '<div class="foot"><span class="muted small">Unofficial study aid. Always check csca.cn for official exam information.</span>' +
+    '<button class="link" data-act="reset">Reset progress</button></div>';
+  return h;
+}
+function unitChip(u) { return '<span class="chip">' + UNITS[u].sym + '</span>'; }
+
+// ---------- Practice chooser ----------
+function pagePractice() {
+  const pool = Q.filter(inLevel), all = S.level === 'all';
+  let h = '<h1>Practice</h1><p class="muted">Choose how hard, then pick a unit or mix them all. Questions you have not mastered yet come first.</p>' +
+    '<div class="pills" style="margin-bottom:20px">' + [['all', 'All levels', Q.length]].concat([1, 2, 3].map(d => [d, LEVELS[d], Q.filter(q => qLevel(q) === d).length])).map(x =>
+      '<button class="pill' + (S.level === x[0] ? ' on' : '') + '" data-act="level" data-arg="' + x[0] + '">' + x[1] + ' <span style="opacity:.65">' + x[2] + '</span></button>').join('') + '</div><div class="grid g3">';
+  h += '<button class="card pick" data-act="practice" data-arg="all"><span class="chip">Σ</span><h2>All units mixed</h2><span class="muted small">' + Math.min(15, pool.length) + ' questions from ' + pool.length + (all ? ' in the bank' : ' at this level') + '</span></button>';
+  Object.keys(UNITS).forEach(u => {
+    const m = unitMastery(u), n = pool.filter(q => q.u === u).length;
+    h += '<button class="card pick" data-act="practice" data-arg="' + u + '">' + unitChip(u) + '<h2>' + esc(UNITS[u].name) + '</h2>' +
+      '<span class="muted small">' + n + (n === 1 ? ' question' : ' questions') + (all ? ' · ' + m.done + ' mastered' : ' at this level') + '</span><div class="bar"><i style="width:' + m.pct + '%"></i></div></button>';
+  });
+  return h + '</div><p class="muted small">Core questions take one step. Exam-level and Challenge questions take two or three steps and include trap answers, like the real paper. Shortcut: press A–D to answer and Enter for the next question.</p>';
+}
+function startSession(home, title, ids) {
+  if (!ids.length) return;
+  session = {home: home, title: title, ids: ids, i: 0, picks: {}, correct: 0, done: false, day: dayKey()};
+  go(home);
+}
+
+// ---------- Question session (practice, daily, notebook) ----------
+function pageSession() {
+  const s = session, n = s.ids.length;
+  if (s.done) {
+    const pct = Math.round(s.correct / n * 100);
+    return '<div class="card center" style="padding:40px 22px"><span class="tag gold">' + esc(s.title) + ' complete</span>' +
+      '<div class="big" style="margin:14px 0 4px">' + s.correct + ' / ' + n + '</div><p style="font-size:1.1rem">' + cheer(pct) + '</p>' +
+      '<div class="row" style="justify-content:center;margin-top:18px"><button class="btn" data-act="endSession">Done</button>' +
+      (s.correct < n ? '<button class="btn ghost" data-act="go" data-arg="notebook" data-end="1">See my mistakes</button>' : '') + '</div></div>';
+  }
+  const q = QMAP[s.ids[s.i]], picked = s.picks[q.id], answered = picked !== undefined;
+  let h = '<div class="row spread" style="margin-bottom:10px"><h2 style="margin:0">' + esc(s.title) + '</h2><button class="btn ghost sm" data-act="quitSession">Quit</button></div>' +
+    '<div class="row spread small muted" style="margin-bottom:6px"><span>Question ' + (s.i + 1) + ' of ' + n + '</span><span>' + s.correct + ' correct so far</span></div>' +
+    '<div class="bar" style="margin-bottom:16px"><i style="width:' + Math.round((s.i + (answered ? 1 : 0)) / n * 100) + '%"></i></div>' +
+    '<div class="card qcard"><span class="qno">' + (s.i + 1) + '</span><div class="row spread">' + '<span class="row">' + unitTag(q.u) + levelTag(q) + '</span>' + flagBtn(q.id) + '</div><div class="qtext">' + esc(q.q) + '</div>';
+  q.o.forEach((o, i) => {
+    const cls = !answered ? '' : i === q.a ? ' ok' : i === picked ? ' bad' : '';
+    h += '<button class="opt' + cls + '" data-act="pick" data-arg="' + i + '"' + (answered ? ' disabled' : '') + '><span class="let">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>';
+  });
+  if (answered) {
+    const ok = picked === q.a;
+    h += '<div class="fb ' + (ok ? 'ok' : 'bad') + '"><b>' + (ok ? 'Correct.' : 'Not quite. The answer is ' + LETTERS[q.a] + '.') + '</b>' + esc(q.e) + '</div>' +
+      '<div class="row" style="justify-content:flex-end"><button class="btn" id="nextBtn" data-act="next">' + (s.i < n - 1 ? 'Next question' : 'Finish') + '</button></div>';
+  }
+  return h + '</div>';
+}
+function flagBtn(id) { return '<button class="flag' + (S.flags[id] ? ' on' : '') + '" data-act="flag" data-arg="' + id + '">' + (S.flags[id] ? 'Flagged' : 'Flag') + '</button>'; }
+function pick(i) {
+  const s = session; if (!s || s.done) return;
+  const id = s.ids[s.i]; if (s.picks[id] !== undefined) return;
+  s.picks[id] = i;
+  const ok = QMAP[id].a === i; if (ok) s.correct++;
+  record(id, ok); render();
+  const nb = $('nextBtn'); if (nb && nb.scrollIntoView) nb.scrollIntoView({block: 'nearest', behavior: 'smooth'}); // keep the explanation in view
+}
+function nextQ() {
+  const s = session; if (!s || s.done || s.picks[s.ids[s.i]] === undefined) return;
+  if (s.i < s.ids.length - 1) s.i++;
+  else { s.done = true; if (s.home === 'daily') { S.daily = {date: s.day, score: s.correct, n: s.ids.length}; save(); } }
+  render(); window.scrollTo(0, 0);
+}
+
+// ---------- Today's 10 ----------
+function pageDaily() {
+  const done = dailyDone();
+  let h = '<h1>Today\'s 10 ' + (done ? '<span class="tag green">Done today</span>' : '') + '</h1>' +
+    '<p class="muted">Ten mixed questions, two from each unit. A fresh set arrives every day.</p><div class="card center" style="padding:36px 22px">';
+  if (done) h += '<div class="big">' + S.daily.score + ' / ' + S.daily.n + '</div><p style="font-size:1.1rem">' + cheer(S.daily.score / S.daily.n * 100) + ' Come back tomorrow for a new set.</p>' +
+    '<button class="btn ghost" data-act="daily">Do them again</button>';
+  else h += '<h2>' + new Date().toLocaleDateString('en-GB', {weekday: 'long', day: 'numeric', month: 'long'}) + '</h2>' +
+    '<p>About ten minutes. A small daily habit adds up fast.</p><button class="btn gold" data-act="daily">Start Today\'s 10</button>';
+  return h + '</div>';
+}
+
+// ---------- Mock test ----------
+function mockIds(n) { // same unit balance as the bank; about two harder questions for every core one
+  if (n >= Q.length) return shuffle(Q).map(q => q.id);
+  const units = Object.keys(UNITS), pools = {}, quota = {};
+  let left = n;
+  units.forEach(u => {
+    const qs = Q.filter(q => q.u === u), hard = shuffle(qs.filter(q => qLevel(q) > 1)), easy = shuffle(qs.filter(q => qLevel(q) === 1)), p = [];
+    while (hard.length || easy.length) { if (hard.length) p.push(hard.pop()); if (hard.length) p.push(hard.pop()); if (easy.length) p.push(easy.pop()); }
+    pools[u] = p; quota[u] = Math.min(p.length, Math.floor(n * qs.length / Q.length)); left -= quota[u];
+  });
+  for (let i = 0; left > 0 && i < 1000; i++) { const u = units[i % units.length]; if (quota[u] < pools[u].length) { quota[u]++; left--; } }
+  let ids = [];
+  units.forEach(u => { ids = ids.concat(pools[u].slice(0, quota[u]).map(q => q.id)); });
+  return shuffle(ids);
+}
+function startMock(n) { const ids = mockIds(n); mock = {ids: ids, picks: {}, i: 0, end: Date.now() + ids.length * SEC_PER_Q * 1000, result: null}; saveLive(); go('mock'); }
+function submitMock(timeUp) {
+  const m = mock; if (!m || m.result) return;
+  const by = {}; let correct = 0;
+  m.ids.forEach(id => {
+    const q = QMAP[id], p = m.picks[id], ok = p === q.a;
+    const b = by[q.u] || (by[q.u] = {c: 0, n: 0}); b.n++;
+    if (ok) { b.c++; correct++; }
+    if (p !== undefined) record(id, ok);
+  });
+  m.result = {correct: correct, n: m.ids.length, score: Math.round(correct / m.ids.length * 100), by: by, timeUp: timeUp === true};
+  S.mocks.push({d: dayKey(), score: m.result.score, n: m.result.n, correct: correct});
+  S.mocks = S.mocks.slice(-30); save();
+  saveLive(); go('mock'); // always show the result, also when the timer ran out on another page
+}
+function pageMock() {
+  if (!mock) return mockSetup();
+  return mock.result ? mockResult() : mockRun();
+}
+function mockSetup() {
+  const sizes = [12, 24, 48].filter(n => n <= Q.length);
+  if (!sizes.length) sizes.push(Q.length);
+  let h = '<h1>Mock test</h1><p class="muted">The real paper has 48 single-choice questions in 60 minutes, scored out of 100. ' +
+    'Here you get 1.25 minutes per question and no feedback until you submit. Each mock mixes core and harder questions, so no two are the same.</p><div class="grid g3">';
+  sizes.forEach(n => {
+    h += '<button class="card pick" data-act="startMock" data-arg="' + n + '"><span class="tag' + (n === 48 ? ' gold' : '') + '">' + (n === 48 ? 'Full paper' : n === 24 ? 'Half paper' : 'Quick check') + '</span>' +
+      '<h2>' + n + ' questions</h2><span class="muted small">' + Math.ceil(n * SEC_PER_Q / 60) + ' minutes</span></button>';
+  });
+  h += '</div>';
+  if (S.mocks.length) h += '<div class="card"><h2>Your recent mocks</h2>' + S.mocks.slice(-6).reverse().map(m =>
+    '<div class="row spread" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(m.d) + ' · ' + m.n + ' questions</span><b>' + m.score + ' / 100</b></div>').join('') + '</div>';
+  return h;
+}
+function mockRun() {
+  const m = mock, q = QMAP[m.ids[m.i]], n = m.ids.length, done = Object.keys(m.picks).length;
+  let h = '<div class="row spread" style="margin-bottom:14px"><h2 style="margin:0">Mock test · ' + done + ' of ' + n + ' answered</h2>' +
+    '<div class="row"><span class="timer" id="mockTimer">--:--</span><button class="btn gold sm" data-act="askSubmit">Submit</button></div></div>' +
+    '<div class="card qcard"><span class="qno">' + (m.i + 1) + '</span><div class="row spread">' + unitTag(q.u) + '<span class="muted small">Question ' + (m.i + 1) + ' of ' + n + '</span></div><div class="qtext">' + esc(q.q) + '</div>';
+  q.o.forEach((o, i) => { h += '<button class="opt' + (m.picks[q.id] === i ? ' sel' : '') + '" data-act="mockPick" data-arg="' + i + '"><span class="let">' + LETTERS[i] + '</span><span>' + esc(o) + '</span></button>'; });
+  h += '<div class="row spread" style="margin-top:8px"><button class="btn ghost" data-act="mockGo" data-arg="' + (m.i - 1) + '"' + (m.i === 0 ? ' style="visibility:hidden"' : '') + '>Previous</button>' +
+    (m.i < n - 1 ? '<button class="btn" data-act="mockGo" data-arg="' + (m.i + 1) + '">Next</button>' : '<button class="btn gold" data-act="askSubmit">Submit test</button>') + '</div></div>' +
+    '<div class="card"><h3>Question navigator</h3><div class="navgrid">' +
+    m.ids.map((id, i) => '<button class="' + (i === m.i ? 'cur' : m.picks[id] !== undefined ? 'done' : '') + '" data-act="mockGo" data-arg="' + i + '">' + (i + 1) + '</button>').join('') + '</div></div>';
+  return h;
+}
+function mockResult() {
+  const m = mock, r = m.result;
+  let h = '<div class="card center" style="padding:36px 22px"><span class="tag ' + (r.timeUp ? 'red">Time is up' : 'gold">Mock test result') + '</span><div class="big" style="margin:12px 0 2px">' + r.score + '<span style="font-size:1.3rem;color:var(--muted)"> / 100</span></div>' +
+    '<p>' + r.correct + ' of ' + r.n + ' correct. ' + cheer(r.score) + '</p>' +
+    '<div class="row" style="justify-content:center"><button class="btn" data-act="newMock">New mock</button><button class="btn ghost" data-act="go" data-arg="dash" data-clear="1">Back to dashboard</button></div></div>';
+  h += '<div class="card"><h2>Breakdown by unit</h2>' + Object.keys(UNITS).filter(u => r.by[u]).map(u => { const b = r.by[u]; return '<div class="unit-row"><div class="row spread small"><b>' + esc(UNITS[u].name) + '</b><span class="muted">' + b.c + ' / ' + b.n + '</span></div>' +
+    '<div class="bar"><i style="width:' + Math.round(b.c / b.n * 100) + '%"></i></div></div>'; }).join('') + '</div>';
+  h += '<div class="card"><h2>Full review</h2>' + m.ids.map((id, i) => reviewItem(QMAP[id], m.picks[id], i + 1)).join('') + '</div>';
+  return h;
+}
+function reviewItem(q, picked, num) { // used by mock review and notebook; pass picked = null to hide "your answer"
+  const ok = picked === q.a;
+  let h = '<div class="rev ' + (picked === null ? '' : ok ? 'ok' : 'bad') + '"><div class="row spread">' + '<span class="row">' + unitTag(q.u) + levelTag(q) + '</span>' + flagBtn(q.id) + '</div>' +
+    '<p style="margin-top:8px"><b>' + (num ? num + '. ' : '') + esc(q.q) + '</b></p>';
+  if (picked !== null) h += '<p class="small">Your answer: ' + (picked === undefined ? '<span class="tag red">Not answered</span>' : '<b style="color:var(--' + (ok ? 'green' : 'red') + ')">' + LETTERS[picked] + '. ' + esc(q.o[picked]) + '</b>') + '</p>';
+  return h + '<p class="small">Correct answer: <b style="color:var(--green)">' + LETTERS[q.a] + '. ' + esc(q.o[q.a]) + '</b></p><p class="small muted">' + esc(q.e) + '</p></div>';
+}
+
+// ---------- Notebook ----------
+function pageNotebook() {
+  const mis = mistakes(), fl = flagged(), list = nbTab === 'mistakes' ? mis : fl;
+  let h = '<h1>Notebook</h1><p class="muted">Your personal revision list. A mistake leaves the list once you answer that question correctly.</p>' +
+    '<div class="row spread"><div class="tabs"><button class="pill' + (nbTab === 'mistakes' ? ' on' : '') + '" data-act="nbTab" data-arg="mistakes">Mistakes (' + mis.length + ')</button>' +
+    '<button class="pill' + (nbTab === 'flagged' ? ' on' : '') + '" data-act="nbTab" data-arg="flagged">Flagged (' + fl.length + ')</button></div>' +
+    (list.length ? '<button class="btn" style="margin-bottom:16px" data-act="nbPractice">Practise these ' + list.length + '</button>' : '') + '</div>';
+  if (!list.length) return h + '<div class="card center muted" style="padding:36px 22px">' + (nbTab === 'mistakes'
+    ? 'No mistakes waiting. Wrong answers from Practice and mocks land here.'
+    : 'Nothing flagged yet. Use Flag on any question to keep it here.') + '</div>';
+  return h + '<div class="card">' + list.map(q => reviewItem(q, null)).join('') + '</div>';
+}
+
+// ---------- Flashcards ----------
+function allCards(u) { let l = []; Object.keys(FORMULAS).forEach(k => { if (UNITS[k] && (u === 'all' || u === k)) l = l.concat(FORMULAS[k].map(f => ({u: k, n: f.n, f: f.f, d: f.d}))); }); return l; }
+function startCards(list) { if (!list.length) return; cards = {list: shuffle(list), i: 0, flip: false, knew: 0, again: []}; go('cards'); }
+function pageCards() {
+  if (!cards) {
+    let h = '<h1>Flashcards</h1><p class="muted">Every formula as a flip card. Say the formula in your head, then flip to check.</p><div class="grid g3">' +
+      '<button class="card pick" data-act="cards" data-arg="all"><span class="chip">Σ</span><h2>All formulas</h2><span class="muted small">' + allCards('all').length + ' cards</span></button>';
+    Object.keys(UNITS).forEach(u => { h += '<button class="card pick" data-act="cards" data-arg="' + u + '">' + unitChip(u) + '<h2>' + esc(UNITS[u].name) + '</h2><span class="muted small">' + (FORMULAS[u] || []).length + ' cards</span></button>'; });
+    return h + '</div><p class="muted small">Shortcuts: Space flips the card, then 1 = again later, 2 = I knew it.</p>';
+  }
+  const c = cards, n = c.list.length;
+  if (c.i >= n) {
+    return '<div class="card center" style="padding:40px 22px"><span class="tag gold">Deck complete</span><div class="big" style="margin:14px 0 4px">' + c.knew + ' / ' + n + '</div>' +
+      '<p style="font-size:1.1rem">' + (c.again.length ? 'You knew ' + c.knew + '. ' + c.again.length + ' to go over again.' : 'You knew every card.') + '</p>' +
+      '<div class="row" style="justify-content:center;margin-top:16px">' + (c.again.length ? '<button class="btn" data-act="cardsAgain">Review the ' + c.again.length + ' again</button>' : '') +
+      '<button class="btn ghost" data-act="cardsEnd">Choose another deck</button></div></div>';
+  }
+  const k = c.list[c.i];
+  return '<div class="row spread" style="margin-bottom:10px"><h2 style="margin:0">Flashcards</h2><button class="btn ghost sm" data-act="cardsEnd">Quit</button></div>' +
+    '<div class="row spread small muted" style="margin-bottom:6px"><span>Card ' + (c.i + 1) + ' of ' + n + '</span><span>' + c.knew + ' known</span></div>' +
+    '<div class="bar"><i style="width:' + Math.round(c.i / n * 100) + '%"></i></div>' +
+    '<div class="flip' + (c.flip ? ' on' : '') + '" data-act="flip"><div class="flip-in">' +
+    '<div class="face">' + unitTag(k.u) + '<h2 style="margin-top:14px">' + esc(k.n) + '</h2><span class="muted small">Click or press Space to flip</span></div>' +
+    '<div class="face back"><span class="muted small">' + esc(k.n) + '</span><div class="fx">' + esc(k.f) + '</div><span class="small">' + esc(k.d) + '</span></div></div></div>' +
+    '<div class="row" id="cardBtns" style="justify-content:center">' + cardBtns() + '</div>';
+}
+function cardBtns() {
+  return cards.flip
+    ? '<button class="btn danger" data-act="cardMark" data-arg="0">Again later</button><button class="btn" style="background:var(--green)" data-act="cardMark" data-arg="1">I knew it</button>'
+    : '<button class="btn" data-act="flip">Show formula</button>';
+}
+
+// ---------- Formula sheet ----------
+const GREEK = {'λ': 'lambda', 'μ': 'mu', 'θ': 'theta', 'ω': 'omega', 'ε': 'epsilon', 'Φ': 'phi', 'Δ': 'delta', 'η': 'eta', 'π': 'pi'};
+const SUBS = {'ₖ': 'k', 'ₚ': 'p', 'ₙ': 'n', 'ₑ': 'e', '⁻': '-', '−': '-', '½': '1/2'};
+function norm(s) { // forgiving search text: v0 finds v₀, 1/2 finds ½, spaces are ignored
+  return String(s).toLowerCase()
+    .replace(/[₀-₉]/g, c => c.charCodeAt(0) - 0x2080)
+    .replace(/[⁰¹²³⁴-⁹]/g, c => '⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c))
+    .replace(/[ₖₚₙₑ⁻−½]/g, c => SUBS[c])
+    .replace(/\s+/g, '');
+}
+function fSyms(f) { return Array.isArray(f.s) ? f.s : []; }
+function fHay(u, f) { // everything a formula can be found by
+  const raw = f.n + '|' + f.f + '|' + (f.d || '') + '|' + fSyms(f).map(x => x.join(' ')).join('|') + '|' + UNITS[u].name;
+  return norm(raw + '|' + Object.keys(GREEK).filter(k => raw.indexOf(k) >= 0).map(k => GREEK[k]).join('|'));
+}
+function hl(t) { // highlight the search text inside a name or note
+  const s = fSearch.trim(), i = s ? String(t).toLowerCase().indexOf(s.toLowerCase()) : -1;
+  return i < 0 ? esc(t) : esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + s.length)) + '</mark>' + esc(t.slice(i + s.length));
+}
+function fPill(key, label, n) { return '<button class="pill' + (fUnit === key ? ' on' : '') + '" data-act="fUnit" data-arg="' + key + '">' + esc(label) + ' <span style="opacity:.65">' + n + '</span></button>'; }
+function pageFormulas() {
+  const units = Object.keys(FORMULAS).filter(u => UNITS[u]), total = allCards('all').length;
+  return '<div class="row spread"><h1>Formula sheet</h1><div class="row noprint">' +
+    '<button class="btn ' + (fHide ? 'gold' : 'ghost') + ' sm" data-act="fHide">' + (fHide ? 'Show all formulas' : 'Test myself') + '</button>' +
+    '<button class="btn ghost sm" data-act="cards" data-arg="' + (UNITS[fUnit] ? fUnit : 'all') + '">Flashcards</button>' +
+    '<button class="btn ghost sm" data-act="print">Print</button></div></div>' +
+    '<p class="muted noprint">' + (fHide
+      ? 'Formulas are hidden. Say each one in your head, then click its box to check yourself.'
+      : total + ' formulas with every symbol explained. Search by name, symbol or topic.') + '</p>' +
+    '<div class="ftools noprint"><input class="search" id="fsearch" type="search" autocomplete="off" placeholder="Search: momentum, lens, half-life, v0, lambda…" value="' + esc(fSearch) + '">' +
+    '<div class="pills">' + fPill('all', 'All', total) + units.map(u => fPill(u, UNITS[u].name, FORMULAS[u].length)).join('') + fPill('const', 'Constants', CONSTANTS.length) + '</div></div>' +
+    '<div id="flist">' + formulaList() + '</div>';
+}
+function fCard(f) {
+  const sy = fSyms(f);
+  return '<article class="fcard"><h3>' + hl(f.n) + '</h3>' +
+    '<div class="fbox' + (fHide ? ' veil" data-act="reveal" role="button" tabindex="0" aria-label="Show formula" title="Click to show or hide' : '') + '"><span>' + esc(f.f) + '</span></div>' +
+    (sy.length ? '<dl class="syms">' + sy.map(x => '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>').join('') + '</dl>' : '') +
+    (f.d ? '<p class="fnote">' + hl(f.d) + '</p>' : '') + '</article>';
+}
+function formulaList() {
+  const s = norm(fSearch);
+  let h = '';
+  Object.keys(FORMULAS).forEach(u => {
+    if (!UNITS[u] || (fUnit !== 'all' && fUnit !== u)) return;
+    const rows = FORMULAS[u].filter(f => !s || fHay(u, f).indexOf(s) >= 0);
+    if (!rows.length) return;
+    h += '<section class="fsec"><div class="fhead">' + unitChip(u) +
+      '<div style="flex:1"><h2 style="margin:0">' + esc(UNITS[u].name) + '</h2><span class="muted small">' + rows.length + (rows.length === 1 ? ' formula' : ' formulas') + '</span></div>' +
+      '<button class="btn ghost sm noprint" data-act="practice" data-arg="' + u + '">Practise questions</button></div>' +
+      '<div class="fgrid">' + rows.map(fCard).join('') + '</div></section>';
+  });
+  if (fUnit === 'all' || fUnit === 'const') {
+    const rows = CONSTANTS.filter(c => !s || norm(c.n + '|' + c.s + '|' + c.v).indexOf(s) >= 0);
+    if (rows.length) h += '<section class="fsec"><div class="fhead"><span class="chip">≈</span>' +
+      '<div style="flex:1"><h2 style="margin:0">Constants and useful values</h2><span class="muted small">If a question prints a different value, use the one in the question.</span></div></div>' +
+      '<div class="card ctable">' + rows.map(c => '<div class="crow"><span>' + hl(c.n) + '</span><b>' + esc(c.s) + '</b><code>' + esc(c.v) + '</code></div>').join('') + '</div></section>';
+  }
+  return h || '<div class="card center" style="padding:36px 22px"><p class="muted">Nothing matches "' + esc(fSearch.trim()) + '"' + (fUnit === 'all' ? '' : ' in this section') + '. Try a shorter word.</p>' +
+    '<button class="btn ghost" data-act="fClear">Clear search</button></div>';
+}
+
+// ---------- Topic guide ----------
+function pageTopics() {
+  let h = '<h1>Topic guide</h1><p class="muted lead">What the ' + SUBJ_NAME.toLowerCase() + ' paper tests, how to solve each kind of question, and the wrong answer it is built to catch. ' +
+    'Each topic has one YouTube lesson picked for it (needs internet). "Sample Q" numbers point to the official CSC sample paper on the Past exams page. Shares come from CSCA Start\'s count of the 2025–26 papers, not from the CSC.</p>';
+  Object.keys(TOPICS).forEach(u => {
+    if (!UNITS[u]) return;
+    const T = TOPICS[u], n = Q.filter(q => q.u === u).length;
+    h += '<section class="tsec"><div class="thead"><div><h2>' + esc(UNITS[u].name) + '</h2><span class="muted small">' + esc(T.share) + ' · ' + n + ' practice questions</span></div>' +
+      '<button class="btn ghost sm" data-act="practice" data-arg="' + u + '">Practise</button></div>' +
+      T.items.map(it => '<article class="topic"><div class="row spread"><h3>' + esc(it.t) + '</h3><span class="src">' + esc(it.s) + '</span></div>' +
+        '<p>' + esc(it.how) + '</p><p class="trap"><b>Trap</b> ' + esc(it.trap) + '</p>' + videoCard(it.v) + '</article>').join('') + '</section>';
+  });
+  return h;
+}
+
+function videoCard(v) { // v = [YouTube id, channel, length, title]
+  if (!v) return '';
+  return '<a class="vid" href="https://www.youtube.com/watch?v=' + encodeURIComponent(v[0]) + '" target="_blank" rel="noopener">' +
+    '<span class="vthumb"><img src="thumbs/' + encodeURIComponent(v[0]) + '.jpg" alt="" loading="lazy" width="128" height="72"><span class="vlen">' + esc(v[2]) + '</span></span>' +
+    '<span class="vtxt"><b>' + esc(v[3]) + '</b><span>' + esc(v[1]) + ' · YouTube</span></span></a>';
+}
+
+// ---------- Past exams ----------
+function pagePast() {
+  const P = PAST[SUBJ], local = location.protocol === 'file:'; // the PDFs ship only with the PC copy
+  return '<h1>Past exams</h1><p class="muted lead">The CSC does not publish past CSCA papers. What exists is one official sample paper per subject, and papers that other sites rebuilt from what students remembered after each sitting.</p>' +
+    '<div class="grid g2 past"><div class="card"><h2>Official sample paper</h2><p class="muted small">From csca.cn. 20 questions in Chinese and English, answers at the end. ' + (local ? 'Saved on this computer, so it opens offline.' : 'Opens from csca.cn.') + '</p>' +
+    '<a class="btn" href="' + (local ? encodeURI(P.sample) : P.web) + '" target="_blank" rel="noopener">Open the PDF</a>' +
+    '<p class="muted small" style="margin-top:14px">The CSC prints a notice on it: no republishing or commercial use without permission. Keep it for your own study.</p></div>' +
+    '<div class="card"><h2>Recalled sittings</h2><p class="muted small">Rebuilt by CSCA Start from students\' memories, with timing like the real exam. Free, opens in your browser, needs internet. Expect some questions to differ from the real paper.</p>' +
+    '<ul class="sits">' + P.sittings.map(x => '<li><span>' + esc(x[0]) + '</span><a class="link" href="' + x[1] + '" target="_blank" rel="noopener">Open on cscastart.com</a></li>').join('') + '</ul></div></div>' +
+    '<p class="muted small">The Topic guide maps every topic in these papers to a method and a trap, and the Practice bank has questions written in the same style.</p>';
+}
+
+// ---------- Modal ----------
+function ask(msg, yes, cb) {
+  $('modalMsg').textContent = msg; $('modalYes').textContent = yes; modalCb = cb; $('modal').classList.add('on');
+  const no = $('modalNo'); if (no && no.focus) no.focus(); // the safe choice gets keyboard focus
+}
+function closeModal() { $('modal').classList.remove('on'); modalCb = null; }
+
+// ---------- Events ----------
+const ACTIONS = {
+  subject(arg) { if (arg === SUBJ) return; saveLive(); try { localStorage.setItem('csca_subject', arg); } catch (e) { /* ignore */ } location.reload(); },
+  go(arg, el) { if (el.dataset.end) session = null; if (el.dataset.clear) { mock = null; saveLive(); } go(arg); },
+  target(arg) { S.target = +arg; save(); render(); },
+  reset() { ask('Erase all saved progress, mock scores and flags? This cannot be undone.', 'Erase everything', () => {
+    S = blank(); save(); session = null; mock = null; cards = null; saveLive(); go('dash'); }); },
+  practice(arg) {
+    const lv = S.level === 'all' ? '' : ' · ' + LEVELS[S.level];
+    if (arg === 'all') startSession('practice', 'Mixed practice' + lv, smartOrder(Q.filter(inLevel)).slice(0, 15));
+    else if (UNITS[arg]) {
+      const ids = smartOrder(Q.filter(q => q.u === arg && inLevel(q)));
+      if (ids.length) startSession('practice', UNITS[arg].name + lv, ids);
+      else ask(UNITS[arg].name + ' has no ' + LEVELS[S.level] + ' questions yet. Practise it at all levels?', 'All levels', () => { S.level = 'all'; save(); ACTIONS.practice(arg); });
+    }
+  },
+  level(arg) { S.level = arg === 'all' ? 'all' : +arg; save(); render(); },
+  daily() { startSession('daily', 'Today\'s 10', dailyIds()); },
+  pick(arg) { pick(+arg); },
+  next() { nextQ(); },
+  flag(arg) {
+    if (S.flags[arg]) delete S.flags[arg]; else S.flags[arg] = true;
+    save();
+    if (view === 'notebook' && !(session && session.home === view)) { render(); return; } // the lists themselves change
+    document.querySelectorAll('.flag').forEach(b => { // update in place: keeps scroll position and animations
+      if (b.dataset.arg === arg) { b.classList.toggle('on', !!S.flags[arg]); b.textContent = (S.flags[arg] ? 'Flagged' : 'Flag'); }
+    });
+  },
+  quitSession() { ask('Quit this set? Your answers so far are already saved.', 'Quit', () => { session = null; render(); }); },
+  endSession() { session = null; render(); },
+  startMock(arg) { startMock(+arg); },
+  mockPick(arg) {
+    if (!mock || mock.result) return;
+    const id = mock.ids[mock.i];
+    if (mock.picks[id] === +arg) delete mock.picks[id]; else mock.picks[id] = +arg;
+    saveLive(); render();
+  },
+  mockGo(arg) {
+    if (!mock || mock.result) return;
+    mock.i = Math.max(0, Math.min(mock.ids.length - 1, +arg));
+    saveLive(); render(); window.scrollTo(0, 0);
+  },
+  askSubmit() {
+    if (!mock || mock.result) return;
+    const left = mock.ids.length - Object.keys(mock.picks).length;
+    ask(left ? 'You still have ' + left + ' unanswered question' + (left > 1 ? 's' : '') + '. Submit anyway?' : 'All questions answered. Submit your test?', 'Submit', submitMock);
+  },
+  newMock() { mock = null; saveLive(); render(); },
+  nbTab(arg) { nbTab = arg; render(); },
+  nbPractice() { const l = nbTab === 'mistakes' ? mistakes() : flagged(); startSession('notebook', nbTab === 'mistakes' ? 'Mistake review' : 'Flagged review', shuffle(l).map(q => q.id)); },
+  cards(arg) { startCards(allCards(arg)); },
+  flip() { // toggle in place so the flip animation plays
+    if (!cards || cards.i >= cards.list.length) return;
+    cards.flip = !cards.flip;
+    const el = document.querySelector('.flip');
+    if (el) el.classList.toggle('on', cards.flip);
+    $('cardBtns').innerHTML = cardBtns();
+  },
+  cardMark(arg) {
+    const c = cards; if (!c || c.i >= c.list.length) return;
+    if (+arg) c.knew++; else c.again.push(c.list[c.i]);
+    c.i++; c.flip = false; render();
+  },
+  cardsAgain() { if (cards && cards.again.length) startCards(cards.again); },
+  cardsEnd() { cards = null; render(); },
+  fUnit(arg) { fUnit = arg; render(); },
+  fHide() { fHide = !fHide; render(); },
+  fClear() { fSearch = ''; fUnit = 'all'; render(); },
+  reveal(arg, el) { el.classList.toggle('veil'); },
+  print() { window.print(); },
+  modalNo() { closeModal(); },
+  modalYes() { const cb = modalCb; closeModal(); if (cb) cb(); }
+};
+document.addEventListener('click', e => {
+  if (e.target.id === 'modal') { closeModal(); return; } // click outside the dialog
+  const el = e.target.closest ? e.target.closest('[data-act]') : null;
+  if (el && !el.disabled && ACTIONS[el.dataset.act]) ACTIONS[el.dataset.act](el.dataset.arg, el);
+});
+document.addEventListener('input', e => { // live formula search without losing focus
+  if (e.target.id === 'fsearch') { fSearch = e.target.value; $('flist').innerHTML = formulaList(); }
+});
+document.addEventListener('keydown', e => { // keyboard shortcuts
+  const k = (e.key || '').toLowerCase(), tag = e.target && e.target.tagName;
+  if ($('modal').classList.contains('on')) { if (k === 'escape') closeModal(); return; }
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || e.ctrlKey || e.metaKey || e.altKey) return;
+  const onBtn = tag === 'BUTTON'; // let Enter and Space press a focused button as usual
+  const idx = k.length === 1 ? Math.max('abcd'.indexOf(k), '1234'.indexOf(k)) : -1;
+  if (session && session.home === view) {
+    if (session.done) return;
+    if (idx >= 0 && !onBtn) pick(idx);
+    else if ((k === 'enter' && !onBtn) || k === 'arrowright') { e.preventDefault(); nextQ(); }
+  } else if (view === 'mock' && mock && !mock.result) {
+    if (idx >= 0 && !onBtn) ACTIONS.mockPick(idx);
+    else if ((k === 'enter' && !onBtn) || k === 'arrowright') ACTIONS.mockGo(mock.i + 1);
+    else if (k === 'arrowleft') ACTIONS.mockGo(mock.i - 1);
+  } else if (view === 'cards' && cards && cards.i < cards.list.length) {
+    if ((k === ' ' || k === 'enter') && !onBtn) { e.preventDefault(); ACTIONS.flip(); }
+    else if (cards.flip && (k === '1' || k === 'arrowleft')) ACTIONS.cardMark('0');
+    else if (cards.flip && (k === '2' || k === 'arrowright')) ACTIONS.cardMark('1');
+  }
+});
+document.addEventListener('keydown', e => { // Enter or Space on a hidden formula reveals it
+  const el = e.target;
+  if (el && el.dataset && el.dataset.act === 'reveal' && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); el.classList.toggle('veil'); }
+});
+window.addEventListener('storage', e => { // progress changed in another window of the app
+  if (e.key !== KEY) return;
+  S = load();
+  if (!(session && session.home === view) && (document.activeElement || {}).tagName !== 'INPUT') render();
+});
+
+// ---------- Start ----------
+lastDay = dayKey();
+render();
+setInterval(tick, 1000);
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { /* offline cache is optional */ });
+</script>
+</body>
+</html>

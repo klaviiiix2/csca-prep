@@ -1,0 +1,5 @@
+# CSC sample papers may not be republished: PC copy only
+past/
+# local backups
+index.backup-*.html
+__pycache__/
