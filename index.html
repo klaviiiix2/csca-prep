@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
 <title>CSCA Prep</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232e5d2c'/%3E%3Cpath d='M71 30.5A28 28 0 1 0 71 69.5' fill='none' stroke='%23f3f7ef' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='10.5' fill='%23d9b779'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23007aff'/%3E%3Cpath d='M71 30.5A28 28 0 1 0 71 69.5' fill='none' stroke='%23fff' stroke-width='9' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='10.5' fill='%23ffd60a'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icons/icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -16,7 +16,7 @@
 :root{
   --bg:#fff; --card:#fff; --card-2:#f5f5f7; --fill:rgba(120,120,128,.12); --fill-2:rgba(120,120,128,.2);
   --ink:#000; --ink-2:rgba(60,60,67,.85); --muted:rgba(60,60,67,.6); --line:rgba(60,60,67,.12); --line-2:rgba(60,60,67,.3);
-  --tint:#2e7d32; --tint-ink:#fff; --tint-soft:rgba(46,125,50,.12);
+  --tint:#007aff; --tint-ink:#fff; --tint-soft:rgba(0,122,255,.1);
   --green:#248a3d; --green-l:rgba(52,199,89,.14); --red:#d70015; --red-l:rgba(255,59,48,.12);
   --orange:#c93400; --orange-l:rgba(255,149,0,.14); --gold:var(--tint); --sand:#a05a00; --clay:#c93400;
   --bar:rgba(255,255,255,.82);
@@ -49,7 +49,7 @@ svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .app{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100dvh}
 .side{position:sticky;top:0;height:100dvh;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px;padding:20px 12px;background:#fafafa;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-right:.5px solid var(--line)}
 .brand{display:flex;align-items:center;gap:11px;font-weight:600;padding:2px 8px 16px}
-.brand-dot{width:36px;height:36px;border-radius:9px;background:#2e5d2c;display:grid;place-items:center;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.brand-dot{width:36px;height:36px;border-radius:9px;background:linear-gradient(180deg,#2b95ff,#0060df);display:grid;place-items:center;flex:none;box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .brand-dot svg{width:26px;height:26px}
 .brand small{display:block;font-weight:400;color:var(--muted);font-size:.8125rem}
 .seg{display:grid;grid-template-columns:1fr 1fr;padding:2px;margin:0 4px 16px;border-radius:9px;background:var(--fill)}
@@ -693,22 +693,22 @@ const LETTERS = ['A', 'B', 'C', 'D'];
 const LEVELS = {1: 'Core', 2: 'Exam level', 3: 'Challenge'};                // question difficulty names
 const QMAP = {}; Q.forEach(q => { QMAP[q.id] = q; });
 const TABS = [ // phone tab bar
-  ['dash', 'Home', 'M3 12l9-8 9 8M5 10v10h14V10'],
-  ['practice', 'Practice', 'M4 20h4L20 8l-4-4L4 16v4z'],
-  ['mock', 'Mock', 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2'],
-  ['topics', 'Topics', 'M4 5h7v14H4zM13 5h7v14h-7'],
+  ['dash', 'Home', 'M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z'],
+  ['practice', 'Practice', 'M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4z'],
+  ['mock', 'Mock', 'M12 22a8 8 0 100-16 8 8 0 000 16zM12 10v4l2.5 2M9 2h6'],
+  ['topics', 'Topics', 'M2 5h6a4 4 0 014 4v12a3 3 0 00-3-3H2zM22 5h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z'],
   ['more', 'More', 'M12 21a9 9 0 100-18 9 9 0 000 18zM8 12h.01M12 12h.01M16 12h.01']
 ];
 const NAV = [
-  ['dash', 'Dashboard', 'M3 12l9-8 9 8M5 10v10h14V10'],
-  ['practice', 'Practice', 'M4 20h4L20 8l-4-4L4 16v4z'],
-  ['mock', 'Mock test', 'M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2'],
-  ['daily', 'Today\'s 10', 'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'],
-  ['notebook', 'Notebook', 'M5 4h13v16H5zM9 4v16'],
-  ['cards', 'Flashcards', 'M4 8h12v11H4zM8 5h12v11'],
-  ['formulas', 'Formula sheet', 'M17 5H7l6 7-6 7h10'],
-  ['topics', 'Topic guide', 'M4 5h7v14H4zM13 5h7v14h-7'],
-  ['past', 'Past exams', 'M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h4']
+  ['dash', 'Dashboard', 'M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z'],
+  ['practice', 'Practice', 'M16.5 3.5a2.1 2.1 0 013 3L8 18l-4 1 1-4z'],
+  ['mock', 'Mock test', 'M12 22a8 8 0 100-16 8 8 0 000 16zM12 10v4l2.5 2M9 2h6'],
+  ['daily', 'Today\'s 10', 'M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM9 15l2 2 4-4'],
+  ['notebook', 'Notebook', 'M7 3h10a1 1 0 011 1v17l-6-3.5L6 21V4a1 1 0 011-1z'],
+  ['cards', 'Flashcards', 'M12 3L2 8l10 5 10-5zM2 13l10 5 10-5M2 18l10 5 10-5'],
+  ['formulas', 'Formula sheet', 'M18 4H6l6 8-6 8h12'],
+  ['topics', 'Topic guide', 'M2 5h6a4 4 0 014 4v12a3 3 0 00-3-3H2zM22 5h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z'],
+  ['past', 'Past exams', 'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h5']
 ];
 
 
@@ -845,7 +845,7 @@ function smartOrder(qs) { // not-yet-mastered questions first
 // ---------- Rendering: shell ----------
 function renderSide() {
   $('side').innerHTML =
-    '<div class="brand"><div class="brand-dot">' + '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M71 30.5A28 28 0 1 0 71 69.5" fill="none" stroke="#f3f7ef" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="50" r="10.5" fill="#d9b779"/></svg>' + '</div><div>CSCA ' + SUBJ_NAME + '<small>Exam prep</small></div></div>' +
+    '<div class="brand"><div class="brand-dot">' + '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M71 30.5A28 28 0 1 0 71 69.5" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/><circle cx="50" cy="50" r="10.5" fill="#ffd60a"/></svg>' + '</div><div>CSCA ' + SUBJ_NAME + '<small>Exam prep</small></div></div>' +
     '<div class="seg" role="group" aria-label="Subject">' + [['phys', 'Physics'], ['math', 'Math']].map(x => '<button class="' + (SUBJ === x[0] ? 'on' : '') + '" data-act="subject" data-arg="' + x[0] + '" aria-pressed="' + (SUBJ === x[0]) + '">' + x[1] + '</button>').join('') + '</div>' +
     NAV.map(n => '<button class="nav' + (view === n[0] ? ' on' : '') + '" data-act="go" data-arg="' + n[0] + '">' +
       icon(n[2]) + esc(n[1]) +

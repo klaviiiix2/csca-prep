@@ -3,3 +3,4 @@ past/
 # local backups
 index.backup-*.html
 __pycache__/
+_single_test.html

@@ -7,7 +7,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 
 HERE = Path(__file__).parent
-GREEN, PAPER, SAND = (46, 93, 44), (243, 247, 239), (217, 183, 121)
+GREEN, PAPER, SAND = (0, 122, 255), (255, 255, 255), (255, 214, 10)  # iOS blue, white, yellow
 
 
 def mark(size, rounded=True):
