@@ -214,7 +214,7 @@ mark{background:rgba(255,204,0,.35);color:inherit;border-radius:3px;padding:0 2p
 .crow code{font:400 .92rem var(--mono)}
 
 /* ---------- topic guide ---------- */
-.tsec{margin-bottom:34px}
+.tsec{margin-bottom:34px;scroll-margin-top:16px}
 .thead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:0 4px 10px}
 .thead h2{font-size:1.5rem;margin:0 0 2px}
 .tsec>.topic:first-of-type{border-radius:var(--r) var(--r) 0 0}
@@ -241,6 +241,22 @@ mark{background:rgba(255,204,0,.35);color:inherit;border-radius:3px;padding:0 2p
 .sits{list-style:none;margin:6px 0 0;padding:0;width:100%}
 .sits li{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:.5px solid var(--line)}
 .sits li:last-child{border:0}
+
+/* ---------- study plan ---------- */
+.task{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:.5px solid var(--line)}
+.task:last-child{border:0;padding-bottom:0}
+.task .lt b{font-weight:600}
+.task.done .lt b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line-2)}
+.check{width:26px;height:26px;flex:none;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-2);position:relative;transition:background-color 200ms var(--ease),box-shadow 200ms var(--ease),transform 260ms var(--spring)}
+.check:active{transform:scale(.85)}
+.task.done .check{background:var(--tint);box-shadow:none}
+.task.done .check::after{content:"";position:absolute;left:9px;top:5px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.date{width:auto;margin:0;min-width:170px}
+.pday{display:flex;gap:16px;padding:12px 16px;border-bottom:.5px solid var(--line);align-items:baseline}
+.pday:last-child{border:0}
+.pdate{flex:none;width:96px;font-weight:600;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.ptasks{color:var(--ink-2);font-size:.9375rem}
+.planhint{background:var(--tint-soft);box-shadow:none}
 
 /* ---------- More: inset grouped list ---------- */
 .glabel{margin:22px 16px 6px;font-size:.8125rem;color:var(--muted);text-transform:none}
@@ -676,6 +692,9 @@ const M = SUBJ === 'math';
 const UNITS = M ? MATH_UNITS : PHYS_UNITS, Q = M ? MATH_Q : PHYS_Q, FORMULAS = M ? MATH_FORMULAS : PHYS_FORMULAS;
 const CONSTANTS = M ? MATH_CONSTANTS : PHYS_CONSTANTS, TIPS = M ? MATH_TIPS : PHYS_TIPS, TOPICS = M ? MATH_TOPICS : PHYS_TOPICS;
 const SUBJ_NAME = M ? 'Mathematics' : 'Physics';
+// questions per unit in a 48-question paper, from the topic shares on the Topic guide page
+const PAPER = M ? {func: 15, trig: 9, geo: 11, seq: 6, sets: 5, prob: 2} : {mech: 22, em: 14, waves: 4, modern: 4, therm: 4};
+const PAPERS = 3; // fixed exam papers, the same questions every time you sit one
 document.title = 'CSCA ' + SUBJ_NAME;
 </script>
 
@@ -707,6 +726,7 @@ const NAV = [
   ['notebook', 'Notebook', 'M7 3h10a1 1 0 011 1v17l-6-3.5L6 21V4a1 1 0 011-1z'],
   ['cards', 'Flashcards', 'M12 3L2 8l10 5 10-5zM2 13l10 5 10-5M2 18l10 5 10-5'],
   ['formulas', 'Formula sheet', 'M18 4H6l6 8-6 8h12'],
+  ['plan', 'Study plan', 'M8 2v4M16 2v4M3 9h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2zM8 13h3M8 17h6M14 13h2'],
   ['topics', 'Topic guide', 'M2 5h6a4 4 0 014 4v12a3 3 0 00-3-3H2zM22 5h-6a4 4 0 00-4 4v12a3 3 0 013-3h7z'],
   ['past', 'Past exams', 'M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8zM14 2v6h6M8 13h8M8 17h5']
 ];
@@ -714,7 +734,7 @@ const NAV = [
 
 // ---------- Storage ----------
 const LIVE_KEY = KEY + '_live'; // a mock test that is still running
-function blank() { return {ans: {}, flags: {}, days: {}, mocks: [], target: 80, daily: {}, level: 'all'}; }
+function blank() { return {ans: {}, flags: {}, days: {}, mocks: [], target: 80, daily: {}, level: 'all', exam: '', done: {}}; }
 function isObj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
 function load() { // read saved progress, skipping anything missing or damaged
   const d = blank();
@@ -728,10 +748,12 @@ function load() { // read saved progress, skipping anything missing or damaged
       if (isObj(r.flags)) Object.keys(r.flags).forEach(id => { if (r.flags[id]) d.flags[id] = true; });
       if (isObj(r.days)) Object.keys(r.days).forEach(k => { if (+r.days[k] > 0) d.days[k] = Math.floor(+r.days[k]); });
       if (Array.isArray(r.mocks)) d.mocks = r.mocks.filter(m => isObj(m) && isFinite(m.score) && m.n > 0)
-        .map(m => ({d: typeof m.d === 'string' ? m.d : 'Earlier', score: Math.max(0, Math.min(100, Math.round(+m.score))), n: Math.floor(+m.n), correct: +m.correct || 0}));
+        .map(m => ({d: typeof m.d === 'string' ? m.d : 'Earlier', score: Math.max(0, Math.min(100, Math.round(+m.score))), n: Math.floor(+m.n), correct: +m.correct || 0, p: m.p >= 1 && m.p <= PAPERS ? Math.floor(m.p) : 0}));
       if (TARGETS.indexOf(r.target) >= 0) d.target = r.target;
       if (r.level === 1 || r.level === 2 || r.level === 3) d.level = r.level;
       if (isObj(r.daily) && r.daily.n > 0 && isFinite(r.daily.score)) d.daily = r.daily;
+      if (typeof r.exam === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(r.exam)) d.exam = r.exam;
+      if (isObj(r.done)) Object.keys(r.done).forEach(k => { if (/^\d{4}-\d{2}-\d{2}$/.test(k) && isObj(r.done[k])) { d.done[k] = {}; Object.keys(r.done[k]).forEach(t => { if (r.done[k][t]) d.done[k][t] = true; }); } });
     }
   } catch (e) { /* storage unavailable or unreadable: start fresh */ }
   return d;
@@ -739,7 +761,7 @@ function load() { // read saved progress, skipping anything missing or damaged
 function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
 function saveLive() { // keep a running mock safe if the window is closed or reloaded
   try {
-    if (mock && !mock.result) localStorage.setItem(LIVE_KEY, JSON.stringify({ids: mock.ids, picks: mock.picks, i: mock.i, end: mock.end}));
+    if (mock && !mock.result) localStorage.setItem(LIVE_KEY, JSON.stringify({ids: mock.ids, picks: mock.picks, i: mock.i, end: mock.end, p: mock.p || 0}));
     else localStorage.removeItem(LIVE_KEY);
   } catch (e) { /* ignore */ }
 }
@@ -749,7 +771,7 @@ function loadLive() { // resume a mock after a restart
     if (isObj(r) && Array.isArray(r.ids) && r.ids.length && r.ids.every(id => QMAP[id]) && +r.end > 0) { // if time ran out while closed, tick() submits it on start
       const picks = {};
       if (isObj(r.picks)) r.ids.forEach(id => { const p = r.picks[id]; if (p === 0 || p === 1 || p === 2 || p === 3) picks[id] = p; });
-      return {ids: r.ids, picks: picks, i: Math.max(0, Math.min(r.ids.length - 1, Math.floor(+r.i) || 0)), end: +r.end, result: null};
+      return {ids: r.ids, picks: picks, i: Math.max(0, Math.min(r.ids.length - 1, Math.floor(+r.i) || 0)), end: +r.end, result: null, p: r.p >= 1 && r.p <= PAPERS ? Math.floor(r.p) : 0};
     }
     localStorage.removeItem(LIVE_KEY);
   } catch (e) { /* ignore */ }
@@ -852,21 +874,21 @@ function renderSide() {
       (n[0] === 'daily' && dailyDone() ? '<span class="badge">Done</span>' : '') +
       (n[0] === 'mock' && mock && !mock.result ? '<span class="badge">Live</span>' : '') + '</button>').join('') +
     '';
-  const tabOn = {daily: 'dash', notebook: 'more', cards: 'more', formulas: 'more', past: 'more'}[view] || view;
+  const tabOn = {daily: 'dash', plan: 'dash', notebook: 'more', cards: 'more', formulas: 'more', past: 'more'}[view] || view;
   $('tabbar').innerHTML = TABS.map(t => '<button class="tab' + (tabOn === t[0] ? ' on' : '') + '" data-act="go" data-arg="' + t[0] + '"' + (tabOn === t[0] ? ' aria-current="page"' : '') + '>' +
     icon(t[2]) + '<span>' + esc(t[1]) + '</span>' + (t[0] === 'mock' && mock && !mock.result ? '<i class="dot"></i>' : '') + '</button>').join('');
 }
 function render() {
   renderSide();
-  const pages = {dash: pageDash, practice: pagePractice, mock: pageMock, daily: pageDaily, notebook: pageNotebook, cards: pageCards, formulas: pageFormulas, topics: pageTopics, past: pagePast, more: pageMore};
+  const pages = {dash: pageDash, practice: pagePractice, mock: pageMock, daily: pageDaily, notebook: pageNotebook, cards: pageCards, formulas: pageFormulas, topics: pageTopics, past: pagePast, more: pageMore, plan: pagePlan};
   $('main').innerHTML = (session && session.home === view) ? pageSession() : pages[view]();
   tick();
 }
-const ORDER = ['dash', 'practice', 'mock', 'topics', 'more', 'daily', 'notebook', 'cards', 'formulas', 'past'];
+const ORDER = ['dash', 'practice', 'mock', 'topics', 'more', 'plan', 'daily', 'notebook', 'cards', 'formulas', 'past'];
 function go(v) { // the page changes at once (code after go() relies on it); only the slide-in is animated
   const back = ORDER.indexOf(v) < ORDER.indexOf(view), same = v === view;
   view = v; try { history.replaceState(null, '', '#' + v); } catch (e) { /* file:// may refuse */ }
-  render(); window.scrollTo(0, 0);
+  render(); window.scrollTo({top: 0, behavior: 'instant'});
   const m = $('main');
   if (!same && m.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches)
     m.animate([{opacity: 0, transform: 'translateX(' + (back ? -24 : 24) + 'px)'}, {opacity: 1, transform: 'none'}], {duration: 420, easing: 'cubic-bezier(.34,1.3,.64,1)'});
@@ -937,6 +959,9 @@ function pageDash() {
   else h += '<div class="cd-label">The December 2026 sitting is over. Dates for the next one are announced on csca.cn.</div>';
   h += '</div></header>';
 
+  const pt = planToday();
+  h += pt ? '<div class="card"><div class="row spread"><h2 style="margin:0">Today’s plan</h2><button class="link" data-act="go" data-arg="plan">Full plan</button></div>' + pt.tasks.map((t, i) => taskRow(pt.date, t, i, true)).join('') + '</div>'
+    : '<button class="card pick planhint" data-act="go" data-arg="plan"><h2 style="margin:0 0 2px">Make a study plan</h2><span class="muted small">Set your exam date and get a task list for every day until then.</span></button>';
   if (now < REG_CLOSE) {
     const d = Math.floor((REG_CLOSE - now) / 864e5);
     h += '<div class="notice"><span class="tag gold">Reminder</span><span>Registration for the 19–20 Dec sitting closes on <b>2 Dec (Beijing time)</b> at csca.cn. ' +
@@ -1070,7 +1095,17 @@ function mockIds(n) { // same unit balance as the bank; about two harder questio
   units.forEach(u => { ids = ids.concat(pools[u].slice(0, quota[u]).map(q => q.id)); });
   return shuffle(ids);
 }
-function startMock(n) { const ids = mockIds(n); mock = {ids: ids, picks: {}, i: 0, end: Date.now() + ids.length * SEC_PER_Q * 1000, result: null}; saveLive(); go('mock'); }
+function paperIds(k) { // fixed paper k (1..PAPERS): the real topic mix, same questions every sitting
+  const rnd = rng(hash('paper-' + SUBJ + '-' + k));
+  let ids = [];
+  Object.keys(PAPER).forEach(u => { ids = ids.concat(shuffle(Q.filter(q => q.u === u), rnd).slice(0, PAPER[u]).map(q => q.id)); });
+  return shuffle(ids, rnd);
+}
+function startMock(n, paper) {
+  const ids = paper ? paperIds(paper) : mockIds(n);
+  mock = {ids: ids, picks: {}, i: 0, end: Date.now() + ids.length * SEC_PER_Q * 1000, result: null, p: paper || 0}; saveLive(); go('mock');
+}
+function paperBest(k) { const l = S.mocks.filter(m => m.p === k); return l.length ? Math.max.apply(null, l.map(m => m.score)) : null; }
 function submitMock(timeUp) {
   const m = mock; if (!m || m.result) return;
   const by = {}; let correct = 0;
@@ -1081,7 +1116,7 @@ function submitMock(timeUp) {
     if (p !== undefined) record(id, ok);
   });
   m.result = {correct: correct, n: m.ids.length, score: Math.round(correct / m.ids.length * 100), by: by, timeUp: timeUp === true};
-  S.mocks.push({d: dayKey(), score: m.result.score, n: m.result.n, correct: correct});
+  S.mocks.push({d: dayKey(), score: m.result.score, n: m.result.n, correct: correct, p: m.p || 0});
   S.mocks = S.mocks.slice(-30); save();
   saveLive(); go('mock'); // always show the result, also when the timer ran out on another page
 }
@@ -1093,14 +1128,21 @@ function mockSetup() {
   const sizes = [12, 24, 48].filter(n => n <= Q.length);
   if (!sizes.length) sizes.push(Q.length);
   let h = '<h1>Mock test</h1><p class="muted">The real paper has 48 single-choice questions in 60 minutes, scored out of 100. ' +
-    'Here you get 1.25 minutes per question and no feedback until you submit. Each mock mixes core and harder questions, so no two are the same.</p><div class="grid g3">';
+    'Here you get 1.25 minutes per question and no feedback until you submit.</p>' +
+    '<h2 style="margin-top:8px">Exam papers</h2><p class="muted small">48 questions in 60 minutes with the real exam\u2019s topic mix: ' +
+    Object.keys(PAPER).map(u => PAPER[u] + ' ' + UNITS[u].name).join(', ') + '. Each paper keeps the same questions, so you can resit it and compare.</p><div class="grid g3">';
+  for (let k = 1; k <= PAPERS; k++) {
+    const b = paperBest(k);
+    h += '<button class="card pick" data-act="startPaper" data-arg="' + k + '"><span class="tag gold">Full paper</span><h2>Paper ' + k + '</h2><span class="muted small">48 questions · 60 minutes · ' + (b === null ? 'not sat yet' : 'best ' + b + ' / 100') + '</span></button>';
+  }
+  h += '</div><h2>Quick mocks</h2><p class="muted small">A new random mix every time.</p><div class="grid g3">';
   sizes.forEach(n => {
     h += '<button class="card pick" data-act="startMock" data-arg="' + n + '"><span class="tag' + (n === 48 ? ' gold' : '') + '">' + (n === 48 ? 'Full paper' : n === 24 ? 'Half paper' : 'Quick check') + '</span>' +
       '<h2>' + n + ' questions</h2><span class="muted small">' + Math.ceil(n * SEC_PER_Q / 60) + ' minutes</span></button>';
   });
   h += '</div>';
   if (S.mocks.length) h += '<div class="card"><h2>Your recent mocks</h2>' + S.mocks.slice(-6).reverse().map(m =>
-    '<div class="row spread" style="padding:8px 0;border-bottom:1px solid var(--line)"><span>' + esc(m.d) + ' · ' + m.n + ' questions</span><b>' + m.score + ' / 100</b></div>').join('') + '</div>';
+    '<div class="row spread" style="padding:8px 0;border-bottom:.5px solid var(--line)"><span>' + esc(m.d) + ' · ' + (m.p ? 'Paper ' + m.p : m.n + ' questions') + '</span><b>' + m.score + ' / 100</b></div>').join('') + '</div>';
   return h;
 }
 function mockRun() {
@@ -1120,6 +1162,9 @@ function mockResult() {
   let h = '<div class="card center" style="padding:36px 22px"><span class="tag ' + (r.timeUp ? 'red">Time is up' : 'gold">Mock test result') + '</span><div class="big" style="margin:12px 0 2px">' + r.score + '<span style="font-size:1.3rem;color:var(--muted)"> / 100</span></div>' +
     '<p>' + r.correct + ' of ' + r.n + ' correct. ' + cheer(r.score) + '</p>' +
     '<div class="row" style="justify-content:center"><button class="btn" data-act="newMock">New mock</button><button class="btn ghost" data-act="go" data-arg="dash" data-clear="1">Back to dashboard</button></div></div>';
+  const weak = Object.keys(UNITS).filter(u => r.by[u]).sort((a, b) => r.by[a].c / r.by[a].n - r.by[b].c / r.by[b].n).slice(0, 2).filter(u => r.by[u].c < r.by[u].n);
+  if (weak.length) h += '<div class="card"><h2>Work on these next</h2>' + weak.map(u => '<div class="unit-row">' + unitChip(u) + '<div><b>' + esc(UNITS[u].name) + '</b><div class="muted small">' + r.by[u].c + ' of ' + r.by[u].n + ' right (' + Math.round(r.by[u].c / r.by[u].n * 100) + '%)</div></div>' +
+    '<div class="row"><button class="btn ghost sm" data-act="go" data-arg="topics" data-clear="1">Topic guide</button><button class="btn sm" data-act="practice" data-arg="' + u + '">Practise</button></div></div>').join('') + '</div>';
   h += '<div class="card"><h2>Breakdown by unit</h2>' + Object.keys(UNITS).filter(u => r.by[u]).map(u => { const b = r.by[u]; return '<div class="unit-row"><div class="row spread small"><b>' + esc(UNITS[u].name) + '</b><span class="muted">' + b.c + ' / ' + b.n + '</span></div>' +
     '<div class="bar"><i style="width:' + Math.round(b.c / b.n * 100) + '%"></i></div></div>'; }).join('') + '</div>';
   h += '<div class="card"><h2>Full review</h2>' + m.ids.map((id, i) => reviewItem(QMAP[id], m.picks[id], i + 1)).join('') + '</div>';
@@ -1240,6 +1285,70 @@ function formulaList() {
     '<button class="btn ghost" data-act="fClear">Clear search</button></div>';
 }
 
+// ---------- Study plan ----------
+function parseDay(k) { const p = k.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+function daysUntil(k) { const t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((parseDay(k) - t) / 864e5); }
+function buildPlan() { // one entry per day from today to the day before the exam
+  const n = Math.min(daysUntil(S.exam), 180);
+  if (!(n > 0)) return [];
+  const units = Object.keys(PAPER).sort((a, b) => PAPER[b] - PAPER[a]);
+  const days = [];
+  for (let i = 0; i < n; i++) { const d = new Date(); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() + i); days.push({date: dayKey(d), tasks: null}); }
+  const set = (i, tasks) => { if (i >= 0 && i < n && !days[i].tasks) days[i].tasks = tasks; };
+  set(n - 1, [{k: 'formulas'}, {k: 'cards'}]);                                  // the day before: light revision only
+  if (n >= 3) set(n - 2, [{k: 'mistakes'}, {k: 'daily'}]);
+  let paper = 1;
+  for (let i = 6; i < n - 2; i += 7) { set(i, [{k: 'mock', p: paper}]); paper = paper % PAPERS + 1; } // a full paper every 7th day
+  if (n >= 4 && n < 9) set(n - 3, [{k: 'mock', p: 1}]);
+  const study = [];                                                               // first pass: every unit, the big ones twice
+  units.forEach(u => { study.push(u); if (PAPER[u] >= 10) study.push(u); });
+  let j = 0;
+  days.forEach(d => {
+    if (d.tasks) return;
+    if (j < study.length) { const u = study[j++]; d.tasks = [{k: 'topic', u: u}, {k: 'practice', u: u}, {k: 'daily'}]; }
+    else d.tasks = [{k: 'weak'}, {k: 'daily'}];
+  });
+  return days;
+}
+function weakestUnit() { return Object.keys(UNITS).map(u => [u, unitMastery(u).pct]).sort((a, b) => a[1] - b[1])[0][0]; }
+function taskInfo(t) { // label, detail, action and argument for one plan task
+  if (t.k === 'topic') return ['Read: ' + UNITS[t.u].name, 'Topic guide, with its video lessons', 'topicGo', t.u];
+  if (t.k === 'practice') return ['Practise ' + UNITS[t.u].name, Q.filter(q => q.u === t.u).length + ' questions, weakest first', 'practice', t.u];
+  if (t.k === 'weak') { const u = weakestUnit(); return ['Practise your weakest unit', UNITS[u].name + ' · ' + unitMastery(u).pct + '% mastered', 'practice', u]; }
+  if (t.k === 'daily') return ['Today\u2019s 10', 'Ten mixed questions', 'daily', ''];
+  if (t.k === 'mock') return ['Sit exam Paper ' + t.p, '48 questions, 60 minutes, no breaks', 'startPaper', t.p];
+  if (t.k === 'mistakes') return ['Redo your mistakes', mistakes().length + ' in the Notebook', 'go', 'notebook'];
+  if (t.k === 'cards') return ['Formula flashcards', allCards('all').length + ' cards', 'cards', 'all'];
+  return ['Read the formula sheet', 'A calm last look, nothing new', 'go', 'formulas'];
+}
+function taskDone(date, t, i) {
+  if (S.done[date] && S.done[date][i]) return true;
+  if (t.k === 'daily') return !!(S.daily && S.daily.date === date);
+  if (t.k === 'mock') return S.mocks.some(m => m.d === date && m.p === t.p);
+  return false;
+}
+function taskRow(date, t, i, today) {
+  const f = taskInfo(t), done = taskDone(date, t, i);
+  return '<div class="task' + (done ? ' done' : '') + '"><button class="check" data-act="planTick" data-arg="' + date + '|' + i + '" aria-pressed="' + done + '" aria-label="Mark done"></button>' +
+    '<span class="lt"><b>' + esc(f[0]) + '</b><span>' + esc(f[1]) + '</span></span>' +
+    (today && !done ? '<button class="btn sm" data-act="' + f[2] + '" data-arg="' + esc(String(f[3])) + '">Start</button>' : '') + '</div>';
+}
+function dayName(k) { return parseDay(k).toLocaleDateString('en-GB', {weekday: 'short', day: 'numeric', month: 'short'}); }
+function planToday() { const p = buildPlan(); return p.length && p[0].date === dayKey() ? p[0] : null; }
+function pagePlan() {
+  const left = S.exam ? daysUntil(S.exam) : null;
+  let h = '<h1>Study plan</h1><p class="muted lead">Pick your exam date. The plan covers every ' + SUBJ_NAME.toLowerCase() + ' unit first (the biggest ones twice), puts a full exam paper every 7th day, and keeps the last two days for mistakes and formulas.</p>' +
+    '<div class="card row spread"><div><h2 style="margin:0">Exam date</h2><span class="muted small">' + (S.exam ? (left > 0 ? left + (left === 1 ? ' day' : ' days') + ' to go' : left === 0 ? 'The exam is today' : 'This date has passed') : 'Not set yet') + '</span></div>' +
+    '<div class="row"><input class="search date" type="date" id="examDate" value="' + esc(S.exam) + '" min="' + dayKey() + '" aria-label="Exam date"><button class="btn" data-act="setExam">Save</button></div></div>';
+  const plan = buildPlan();
+  if (!plan.length) return h + (S.exam && left === 0 ? '<div class="card center"><h2>Good luck today</h2><p class="muted">Sleep, eat, read the formula sheet once, and trust your practice.</p></div>' : '');
+  const doneAll = plan.reduce((n, d) => n + d.tasks.filter((t, i) => taskDone(d.date, t, i)).length, 0), total = plan.reduce((n, d) => n + d.tasks.length, 0);
+  h += '<div class="card"><div class="row spread"><h2 style="margin:0">Today</h2><span class="muted small">' + esc(dayName(plan[0].date)) + '</span></div>' + plan[0].tasks.map((t, i) => taskRow(plan[0].date, t, i, true)).join('') + '</div>';
+  h += '<div class="row spread" style="margin:24px 4px 8px"><h2 style="margin:0">Coming up</h2><span class="muted small">' + doneAll + ' of ' + total + ' tasks done</span></div><div class="group">' +
+    plan.slice(1).map(d => '<div class="pday"><span class="pdate">' + esc(dayName(d.date)) + '</span><span class="ptasks">' + d.tasks.map(t => esc(taskInfo(t)[0])).join(' · ') + '</span></div>').join('') + '</div>';
+  return h;
+}
+
 // ---------- More (phone) ----------
 function pageMore() {
   const row = (v, label, sub, c) => { const n = NAV.find(x => x[0] === v);
@@ -1247,10 +1356,11 @@ function pageMore() {
   return '<h1>More</h1>' +
     '<p class="glabel">Subject</p><div class="group pad"><div class="seg big" role="group" aria-label="Subject">' + [['phys', 'Physics'], ['math', 'Math']].map(x => '<button class="' + (SUBJ === x[0] ? 'on' : '') + '" data-act="subject" data-arg="' + x[0] + '" aria-pressed="' + (SUBJ === x[0]) + '">' + x[1] + '</button>').join('') + '</div></div>' +
     '<p class="glabel">Study</p><div class="group">' +
+    row('plan', 'Study plan', S.exam ? (daysUntil(S.exam) > 0 ? daysUntil(S.exam) + ' days to the exam' : 'Set a new exam date') : 'Set your exam date', '#007aff') +
     row('daily', 'Today’s 10', dailyDone() ? 'Done for today' : 'Ten questions, a new set every day', '#34c759') +
     row('notebook', 'Notebook', mistakes().length + (mistakes().length === 1 ? ' mistake' : ' mistakes') + ' · ' + flagged().length + ' flagged', '#ff9500') +
     row('cards', 'Flashcards', allCards('all').length + ' formula cards', '#5856d6') +
-    row('formulas', 'Formula sheet', 'Every formula with its symbols', '#007aff') + '</div>' +
+    row('formulas', 'Formula sheet', 'Every formula with its symbols', '#5ac8fa') + '</div>' +
     '<p class="glabel">Exam</p><div class="group">' + row('past', 'Past exams', 'Official sample and recalled sittings', '#ff2d55') + '</div>' +
     '<p class="muted small" style="margin:18px 4px">Unofficial study aid. Check csca.cn for official exam information.</p>';
 }
@@ -1262,7 +1372,7 @@ function pageTopics() {
   Object.keys(TOPICS).forEach(u => {
     if (!UNITS[u]) return;
     const T = TOPICS[u], n = Q.filter(q => q.u === u).length;
-    h += '<section class="tsec"><div class="thead"><div><h2>' + esc(UNITS[u].name) + '</h2><span class="muted small">' + esc(T.share) + ' · ' + n + ' practice questions</span></div>' +
+    h += '<section class="tsec" id="tsec-' + u + '"><div class="thead"><div><h2>' + esc(UNITS[u].name) + '</h2><span class="muted small">' + esc(T.share) + ' · ' + n + ' practice questions</span></div>' +
       '<button class="btn ghost sm" data-act="practice" data-arg="' + u + '">Practise</button></div>' +
       T.items.map(it => '<article class="topic"><div class="row spread"><h3>' + esc(it.t) + '</h3><span class="src">' + esc(it.s) + '</span></div>' +
         '<p>' + esc(it.how) + '</p><p class="trap"><b>Trap</b> ' + esc(it.trap) + '</p>' + videoCard(it.v) + '</article>').join('') + '</section>';
@@ -1327,6 +1437,18 @@ const ACTIONS = {
   quitSession() { ask('Quit this set? Your answers so far are already saved.', 'Quit', () => { session = null; render(); }); },
   endSession() { session = null; render(); },
   startMock(arg) { startMock(+arg); },
+  startPaper(arg) { startMock(48, +arg); },
+  setExam() {
+    const v = ($('examDate') || {}).value || '';
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || daysUntil(v) < 0) { ask('Pick a date from today onwards.', 'OK', () => {}); return; }
+    S.exam = v; save(); render();
+  },
+  topicGo(arg) { go('topics'); const el = $('tsec-' + arg); if (el) el.scrollIntoView({block: 'start', behavior: 'instant'}); },
+  planTick(arg) {
+    const [date, i] = arg.split('|'), d = S.done[date] || (S.done[date] = {});
+    if (d[i]) delete d[i]; else d[i] = true;
+    save(); render();
+  },
   mockPick(arg) {
     if (!mock || mock.result) return;
     const id = mock.ids[mock.i];

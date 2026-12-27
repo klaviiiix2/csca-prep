@@ -39,8 +39,33 @@
     ok('constants table', document.querySelectorAll('.crow').length === CONSTANTS.length);
 
     go('topics'); ok('one video per topic', document.querySelectorAll('.vid').length === Object.values(TOPICS).reduce((n, t) => n + t.items.length, 0));
-    go('more'); ok('more page rows', document.querySelectorAll('.lrow').length === 5);
+    go('more'); ok('more page rows', document.querySelectorAll('.lrow').length === 6);
     go('past'); ok('past sittings listed', document.querySelectorAll('.sits li').length === PAST[SUBJ].sittings.length);
+
+    for (let k = 1; k <= PAPERS; k++) {
+      const ids = paperIds(k), cnt = {};
+      ids.forEach(id => { const u = QMAP[id].u; cnt[u] = (cnt[u] || 0) + 1; });
+      ok('paper ' + k + ' has 48 unique questions', ids.length === 48 && new Set(ids).size === 48);
+      ok('paper ' + k + ' follows the topic mix', Object.keys(PAPER).every(u => cnt[u] === PAPER[u]));
+      ok('paper ' + k + ' is the same every time', paperIds(k).join() === ids.join());
+    }
+    ok('papers differ', paperIds(1).join() !== paperIds(2).join());
+    click('startPaper', 2); ok('paper starts with 60 minutes', mock && mock.p === 2 && mock.ids.length === 48 && Math.abs(mock.end - Date.now() - 3600e3) < 5e3);
+    submitMock(false); ok('paper result kept', S.mocks[S.mocks.length - 1].p === 2 && paperBest(2) !== null);
+    ok('weak units suggested', !!document.querySelector('#main .unit-row .btn'));
+    mock = null; saveLive();
+
+    const ex = new Date(); ex.setDate(ex.getDate() + 30); S.exam = dayKey(ex);
+    const plan = buildPlan();
+    ok('plan has one day per day left', plan.length === 30 && plan[0].date === dayKey());
+    ok('plan covers every unit', Object.keys(UNITS).every(u => plan.some(d => d.tasks.some(t => t.u === u))));
+    ok('plan has full papers', plan.filter(d => d.tasks.some(t => t.k === 'mock')).length >= 3);
+    ok('plan ends with revision', plan[29].tasks[0].k === 'formulas' && plan[28].tasks[0].k === 'mistakes');
+    go('plan'); ok('plan page shows today', document.querySelectorAll('#main .task').length === plan[0].tasks.length);
+    click('planTick', plan[0].date + '|0'); ok('task can be ticked', taskDone(plan[0].date, plan[0].tasks[0], 0));
+    click('planTick', plan[0].date + '|0'); ok('task can be unticked', !taskDone(plan[0].date, plan[0].tasks[0], 0));
+    go('dash'); ok('dashboard shows today\u2019s plan', document.querySelectorAll('#main .task').length === plan[0].tasks.length);
+    S.exam = ''; go('dash'); ok('dashboard offers a plan', !!document.querySelector('.planhint'));
 
     S.level = 3; const empty = Object.keys(UNITS).find(u => !Q.some(x => x.u === u && qLevel(x) === 3));
     if (empty) { session = null; click('practice', empty); ok('empty level asks instead of dead click', $('modal').classList.contains('on')); closeModal(); }
